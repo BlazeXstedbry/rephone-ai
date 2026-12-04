@@ -15,7 +15,13 @@ router = APIRouter(prefix="/api", tags=["Prediction & Valuation"])
 @router.post("/predict/basic")
 def post_predict_basic(req: BasicPredictionRequest) -> dict:
     try:
-        return predict_basic(age_years=req.age_years, storage_gb=req.storage_gb)
+        return predict_basic(
+            age_years=req.age_years,
+            storage_gb=req.storage_gb,
+            phone_catalog_id=req.phone_catalog_id,
+            brand=req.brand,
+            model=req.model,
+        )
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:

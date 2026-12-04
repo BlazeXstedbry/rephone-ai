@@ -18,6 +18,9 @@ def post_depreciation(req: DepreciationRequest) -> dict:
             storage_gb=req.storage_gb,
             selected_model=req.selected_model,
             horizon_years=int(req.horizon_years or 3),
+            phone_catalog_id=req.phone_catalog_id,
+            brand=req.brand,
+            model=req.model,
         )
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc

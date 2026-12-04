@@ -8,6 +8,9 @@ from pydantic import BaseModel, Field, model_validator
 class BasicPredictionRequest(BaseModel):
     age_years: float = Field(..., ge=0.0, le=15.0, description="Device age in years")
     storage_gb: float = Field(..., gt=0.0, le=4096.0, description="Internal storage in GB")
+    phone_catalog_id: int | None = Field(default=None, ge=1, description="Optional selected catalog phone ID for DB cohort fitting")
+    brand: str | None = Field(default=None, max_length=80, description="Optional selected phone brand for DB cohort fitting")
+    model: str | None = Field(default=None, max_length=120, description="Optional selected phone model for DB cohort fitting")
 
 
 class DepreciationRequest(BaseModel):
@@ -17,6 +20,9 @@ class DepreciationRequest(BaseModel):
     selected_model: str = Field(default="ols", pattern="^(ols|gd|gradient_descent)$")
     horizon_years: int | None = Field(default=None, ge=1, le=8)
     additional_years: int | None = Field(default=None, ge=1, le=8, description="Alias for horizon_years")
+    phone_catalog_id: int | None = Field(default=None, ge=1, description="Optional selected catalog phone ID")
+    brand: str | None = Field(default=None, max_length=80, description="Optional selected phone brand")
+    model: str | None = Field(default=None, max_length=120, description="Optional selected phone model")
 
     @model_validator(mode="after")
     def _normalize_aliases(self) -> "DepreciationRequest":

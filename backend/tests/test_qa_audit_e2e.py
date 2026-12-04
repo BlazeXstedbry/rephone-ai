@@ -271,3 +271,48 @@ def test_selected_phone_specs_differentiate_rf_while_baseline_stays_age_storage_
         assert apple_rf["predicted_price_inr"] != xiaomi_rf["predicted_price_inr"]
         assert abs(apple_rf["predicted_price_inr"] - xiaomi_rf["predicted_price_inr"]) > 1000.0
 
+
+def test_db_backed_per_phone_ols_and_gd_differ_across_models_while_converging() -> None:
+    with TestClient(app) as client:
+        # Unscoped request stays global (3,000 rows)
+        global_basic = client.post("/api/predict/basic", json={"age_years": 2.0, "storage_gb": 128}).json()
+        assert global_basic["cohort"]["scope"] == "global_dataset"
+        assert global_basic["cohort"]["sample_count"] == 3000
+
+        # Device-scoped requests fit real SciPy OLS + NumPy GD on each phone's SQLite dataset_records
+        iphone = client.post(
+            "/api/predict/basic",
+            json={"age_years": 2.0, "storage_gb": 128, "brand": "Apple", "model": "iPhone 14"},
+        ).json()
+        poco = client.post(
+            "/api/predict/basic",
+            json={"age_years": 2.0, "storage_gb": 128, "brand": "Xiaomi", "model": "Poco F5"},
+        ).json()
+
+        assert iphone["cohort"]["scope"] == "model_cohort"
+        assert poco["cohort"]["scope"] == "model_cohort"
+        assert iphone["cohort"]["sample_count"] >= 10
+        assert poco["cohort"]["sample_count"] >= 10
+
+        # OLS and GD still converge mathematically on each phone's cohort
+        assert iphone["comparison"]["agreement"]["absolute_difference_inr"] < 1.0
+        assert poco["comparison"]["agreement"]["absolute_difference_inr"] < 1.0
+
+        # Different phones get distinct database-fitted OLS & GD intercepts and prices
+        assert iphone["ols"]["raw_coefficients"]["b0_intercept"] != poco["ols"]["raw_coefficients"]["b0_intercept"]
+        assert iphone["ols"]["predicted_price_inr"] > poco["ols"]["predicted_price_inr"] + 10000.0
+        assert iphone["gradient_descent"]["predicted_price_inr"] > poco["gradient_descent"]["predicted_price_inr"] + 10000.0
+
+        # Depreciation projection also adapts to selected phone cohort
+        dep_iphone = client.post(
+            "/api/depreciation",
+            json={"age_years": 0, "storage_gb": 128, "additional_years": 3, "brand": "Apple", "model": "iPhone 14"},
+        ).json()
+        dep_poco = client.post(
+            "/api/depreciation",
+            json={"age_years": 0, "storage_gb": 128, "additional_years": 3, "brand": "Xiaomi", "model": "Poco F5"},
+        ).json()
+        assert dep_iphone["cohort"]["scope"] == "model_cohort"
+        assert dep_iphone["ols_curve"][0]["estimated_price_inr"] > dep_poco["ols_curve"][0]["estimated_price_inr"] + 10000.0
+
+

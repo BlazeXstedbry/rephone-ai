@@ -286,11 +286,11 @@
           </div>
         </div>
 
-        <!-- ZONE D: GENERIC 2-FEATURE MATHEMATICAL BASELINE (OLS + GD — AGE & STORAGE ONLY) -->
+        <!-- ZONE D: DATABASE-COHORT DUAL-SOLVER REGRESSION (SCIPY OLS + NUMPY GD) -->
         <div class="nx-band-ink">
           <div class="px-6 sm:px-7 py-3.5 border-b border-white/15 flex flex-wrap items-center justify-between gap-2 bg-white/[0.03]">
-            <span class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-champagne">Generic 2-Feature Mathematical Baseline · Age &amp; Storage Only</span>
-            <span class="font-mono text-[10.5px] text-on-ink-muted">Brand-agnostic: both solvers fit the same 2-input linear equation, so prices stay identical across brands/models.</span>
+            <span id="baselineCohortTitle" class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-champagne">Database-Fitted OLS &amp; GD · Loading SQLite cohort…</span>
+            <span id="baselineCohortNote" class="font-mono text-[10.5px] text-on-ink-muted">Both solvers minimize the exact same linear equation on this phone’s SQLite records, so OLS &amp; GD converge to each other.</span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/15">
             <!-- SCIPY OLS -->
@@ -325,7 +325,7 @@
           </div>
           <div class="px-6 sm:px-7 py-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-[11px]">
             <p id="rangeText" class="font-mono text-champagne font-semibold">Loading range…</p>
-            <p id="engineNote" class="text-on-ink-muted">Baseline OLS &amp; GD use only age and storage. Use the 22-Feature Random Forest above for device-specific valuation.</p>
+            <p id="engineNote" class="text-on-ink-muted">SciPy OLS &amp; NumPy GD fit directly on the selected phone’s SQLite cohort; 22-Feature Random Forest adds condition, battery health, and hardware specs.</p>
           </div>
         </div>
       </div>

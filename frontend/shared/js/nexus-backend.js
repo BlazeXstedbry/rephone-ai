@@ -629,10 +629,30 @@
       var run = async function () {
         var seq = ++state.recalcSeq;
         try {
-          var basic = await api.post('/api/predict/basic', { age_years: age, storage_gb: storage });
+          var p = state.selectedPhone;
+          var activeBrand = state.customMode ? (val('customBrand', '').trim() || null) : (p ? p.brand : null);
+          var activeModel = state.customMode ? (val('customModel', '').trim() || null) : (p ? p.model : null);
+          var activeCatalogId = (!state.customMode && p && p.id) ? p.id : null;
+
+          var basic = await api.post('/api/predict/basic', {
+            age_years: age,
+            storage_gb: storage,
+            phone_catalog_id: activeCatalogId,
+            brand: activeBrand,
+            model: activeModel,
+          });
           if (seq !== state.recalcSeq) return;
           state.lastBasic = basic;
           var ols = basic.ols, gd = basic.gradient_descent, agr = basic.comparison.agreement, vr = basic.validation_error_range;
+          var cohort = basic.cohort || { scope: 'global_dataset', label: 'All 3,000 database records' };
+          setText('baselineCohortTitle', cohort.scope === 'model_cohort'
+            ? ('Database-Fitted OLS & GD · ' + cohort.label)
+            : (cohort.scope === 'brand_cohort'
+              ? ('Brand-Fitted OLS & GD · ' + cohort.label)
+              : ('Global 2-Feature Baseline · ' + cohort.label)));
+          setText('baselineCohortNote', cohort.scope === 'global_dataset'
+            ? 'Fitted on all 3,000 SQLite records (no matching brand/model cohort).'
+            : 'Both solvers minimize the exact same linear equation on this phone’s SQLite records, so OLS & GD converge to each other.');
           setText('olsPriceOut', ols.formatted_inr);
           setText('olsEqOut', ols.equation);
           setText('b0Val', signedINR(ols.explainability.intercept_b0_inr));
@@ -646,16 +666,22 @@
           setText('rangeText', vr.lower_formatted + ' – ' + vr.upper_formatted + ' (' + vr.label + ')');
           setText('sideAgreementBadge', agr.high_disagreement ? 'Disagreement ⚠' : 'Converged ✓');
 
-          var dep = await api.post('/api/depreciation', { age_years: 0, storage_gb: storage, additional_years: 5 });
+          var dep = await api.post('/api/depreciation', {
+            age_years: 0,
+            storage_gb: storage,
+            additional_years: 5,
+            phone_catalog_id: activeCatalogId,
+            brand: activeBrand,
+            model: activeModel,
+          });
           if (seq !== state.recalcSeq) return;
           updateSideCurve(dep, age, ols.predicted_price_inr);
 
-          var p = state.selectedPhone;
           var customProc = val('customChipset', '').trim() || null;
           var parsedCustomRam = parseFloat(val('customRam', ''));
           var advPayload = {
-            brand: state.customMode ? (val('customBrand', '').trim() || null) : (p ? p.brand : null),
-            model: state.customMode ? (val('customModel', '').trim() || null) : (p ? p.model : null),
+            brand: activeBrand,
+            model: activeModel,
             launch_price_inr: !state.customMode && p ? p.launch_price_inr : null,
             launch_year: !state.customMode && p ? p.launch_year : null,
             ram_gb: state.customMode ? (Number.isFinite(parsedCustomRam) && parsedCustomRam > 0 ? parsedCustomRam : null) : (p ? p.ram_gb : null),
@@ -677,7 +703,7 @@
             setText('advRangeOut', '80% held-out error band: ' + adv.validation_error_range.lower_formatted + ' – ' + adv.validation_error_range.upper_formatted);
           }
           var deltaVsBase = adv.predicted_price_inr - ols.predicted_price_inr;
-          setText('advVsBaselineOut', signedINR(deltaVsBase) + ' vs generic 2-feat baseline (' + ols.formatted_inr + ')');
+          setText('advVsBaselineOut', signedINR(deltaVsBase) + ' vs DB cohort OLS (' + ols.formatted_inr + ')');
 
           var specParts = [];
           if (advPayload.launch_price_inr) specParts.push('Launch ' + fmtINR(advPayload.launch_price_inr));
@@ -693,8 +719,8 @@
             ? ('Custom device · ' + adv.defaulted_optional_fields.length + ' training defaults used')
             : ('Catalogue support: ' + ((p && (p.sample_count || p.dataset_sample_count)) ? ((p.sample_count || p.dataset_sample_count) + ' rows · ') : '') + (p ? p.completeness_pct + '% spec' : 'verified') + ' · ' + adv.defaulted_optional_fields.length + ' optional defaults'));
           showStatus(basic.warnings.length ? 'empty' : 'ok',
-            'Selected phone (22-feat RF): ' + adv.formatted_inr + ' · Generic 2-feat baseline (Age+Storage only): OLS ' + ols.formatted_inr + ' vs GD ' + gd.formatted_inr +
-            ' (Δ ' + fmtINR(agr.absolute_difference_inr, true) + ') · Synthetic Apache-2.0 dataset' +
+            '22-feat RF: ' + adv.formatted_inr + ' · DB Cohort OLS ' + ols.formatted_inr + ' vs GD ' + gd.formatted_inr +
+            ' (Δ ' + fmtINR(agr.absolute_difference_inr, true) + ' · ' + cohort.label + ')' +
             (basic.warnings.length ? ' · ⚠ ' + basic.warnings.join(' ') : ''));
         } catch (err) {
           if (seq === state.recalcSeq) showError(err, function () { global.recalc(true); });

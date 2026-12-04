@@ -6,7 +6,12 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from sqlalchemy import func, select
 
+from app.config import GD_DEFAULT_ITERATIONS, GD_DEFAULT_LR
+from app.db.models import DatasetRecord, PhoneCatalog
+from app.db.session import SessionLocal
+from app.ml.evaluation import compute_empirical_residual_quantiles
 from app.ml.explainability import summarize_tree_importances
 from app.ml.gradient_descent import fit_numpy_gradient_descent
 from app.ml.model_registry import registry
@@ -17,8 +22,12 @@ from app.ml.prediction import (
     predict_baseline_bundle,
     round_inr_decimal,
 )
-from app.ml.preprocessing import BASELINE_FEATURES, BASELINE_TARGET
+from app.ml.preprocessing import BASELINE_FEATURES, BASELINE_TARGET, fit_standardization
+from app.ml.scipy_ols import fit_scipy_ols
 from app.services.dataset_service import load_active_dataframe
+
+_COHORT_MIN_ROWS = 10
+_COHORT_ARTIFACT_CACHE: dict[tuple[str, str, str], tuple[dict[str, Any], dict[str, Any]]] = {}
 
 
 def _require_baseline() -> dict[str, Any]:
@@ -33,9 +42,160 @@ def _require_advanced() -> dict[str, Any]:
     return registry.advanced_artifact
 
 
-def predict_basic(age_years: float, storage_gb: float) -> dict[str, Any]:
-    artifact = _require_baseline()
+def _fit_cohort_baseline_artifact(
+    rows: list[tuple[float, float, float]],
+    model_version: str,
+    scope: str,
+    label: str,
+    brand: str | None,
+    model: str | None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    X = np.array([[float(r[0]), float(r[1])] for r in rows], dtype=np.float64)
+    y = np.array([float(r[2]) for r in rows], dtype=np.float64)
+
+    scaler = fit_standardization(X, y)
+    ols_model = fit_scipy_ols(X, y, scaler)
+    gd_model = fit_numpy_gradient_descent(
+        X, y, scaler, learning_rate=GD_DEFAULT_LR, iterations=GD_DEFAULT_ITERATIONS
+    )
+    ols_preds = ols_model.predict(X)
+    gd_preds = gd_model.predict(X)
+    ols_quantiles = compute_empirical_residual_quantiles(y, ols_preds)
+    gd_quantiles = compute_empirical_residual_quantiles(y, gd_preds)
+    cohort_range_label = (
+        f"Estimated residual range (80% empirical quantiles · {len(rows)} SQLite cohort rows)"
+    )
+    ols_quantiles["label"] = cohort_range_label
+    gd_quantiles["label"] = cohort_range_label
+
+    artifact = {
+        "model_version": model_version,
+        "ols_model": ols_model,
+        "gd_model": gd_model,
+        "feature_ranges": {
+            "age_years": {"min": float(np.min(X[:, 0])), "max": float(np.max(X[:, 0]))},
+            "storage_gb": {"min": float(np.min(X[:, 1])), "max": float(np.max(X[:, 1]))},
+        },
+        "residual_quantiles": {
+            "ols": ols_quantiles,
+            "gradient_descent": gd_quantiles,
+        },
+    }
+    cohort_info = {
+        "scope": scope,
+        "label": label,
+        "brand": brand,
+        "model": model,
+        "sample_count": int(len(rows)),
+    }
+    return artifact, cohort_info
+
+
+def resolve_baseline_artifact(
+    phone_catalog_id: int | None = None,
+    brand: str | None = None,
+    model: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Resolve either a DB-fitted per-phone/per-brand OLS+GD cohort or the global 3,000-row baseline."""
+    global_artifact = _require_baseline()
+    model_version = str(global_artifact.get("model_version") or "v1.0.0")
+
+    if phone_catalog_id is None and not (brand and brand.strip()) and not (model and model.strip()):
+        return global_artifact, {
+            "scope": "global_dataset",
+            "label": "All 3,000 database records",
+            "brand": None,
+            "model": None,
+            "sample_count": 3000,
+        }
+
+    resolved_brand = (brand or "").strip() or None
+    resolved_model = (model or "").strip() or None
+
+    with SessionLocal() as db:
+        if phone_catalog_id is not None and (not resolved_brand or not resolved_model):
+            cat = db.get(PhoneCatalog, int(phone_catalog_id))
+            if cat is not None:
+                resolved_brand = resolved_brand or cat.brand
+                resolved_model = resolved_model or cat.model
+
+        cache_key = (
+            model_version,
+            (resolved_brand or "").lower(),
+            (resolved_model or "").lower(),
+        )
+        cached = _COHORT_ARTIFACT_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+
+        # Tier 1: Exact (brand, model) SQLite cohort
+        if resolved_brand and resolved_model:
+            model_rows = db.execute(
+                select(
+                    DatasetRecord.age_years,
+                    DatasetRecord.storage_gb,
+                    DatasetRecord.estimated_resale_price_inr,
+                ).where(
+                    func.lower(DatasetRecord.brand) == resolved_brand.lower(),
+                    func.lower(DatasetRecord.model) == resolved_model.lower(),
+                )
+            ).all()
+            if len(model_rows) >= _COHORT_MIN_ROWS:
+                result = _fit_cohort_baseline_artifact(
+                    rows=model_rows,
+                    model_version=model_version,
+                    scope="model_cohort",
+                    label=f"{resolved_brand} {resolved_model} ({len(model_rows)} SQLite records)",
+                    brand=resolved_brand,
+                    model=resolved_model,
+                )
+                _COHORT_ARTIFACT_CACHE[cache_key] = result
+                return result
+
+        # Tier 2: Brand-level SQLite cohort (useful for custom/unlisted models of a known brand)
+        if resolved_brand:
+            brand_rows = db.execute(
+                select(
+                    DatasetRecord.age_years,
+                    DatasetRecord.storage_gb,
+                    DatasetRecord.estimated_resale_price_inr,
+                ).where(func.lower(DatasetRecord.brand) == resolved_brand.lower())
+            ).all()
+            if len(brand_rows) >= _COHORT_MIN_ROWS:
+                result = _fit_cohort_baseline_artifact(
+                    rows=brand_rows,
+                    model_version=model_version,
+                    scope="brand_cohort",
+                    label=f"{resolved_brand} brand cohort ({len(brand_rows)} SQLite records)",
+                    brand=resolved_brand,
+                    model=None,
+                )
+                _COHORT_ARTIFACT_CACHE[cache_key] = result
+                return result
+
+    return global_artifact, {
+        "scope": "global_dataset",
+        "label": "All 3,000 database records (fallback)",
+        "brand": resolved_brand,
+        "model": resolved_model,
+        "sample_count": 3000,
+    }
+
+
+def predict_basic(
+    age_years: float,
+    storage_gb: float,
+    phone_catalog_id: int | None = None,
+    brand: str | None = None,
+    model: str | None = None,
+) -> dict[str, Any]:
+    artifact, cohort = resolve_baseline_artifact(
+        phone_catalog_id=phone_catalog_id,
+        brand=brand,
+        model=model,
+    )
     bundle = predict_baseline_bundle(age_years, storage_gb, artifact)
+    bundle["cohort"] = cohort
     if registry.advanced_artifact is not None:
         adv = registry.advanced_artifact
         bundle["advanced_feature_importance"] = summarize_tree_importances(
