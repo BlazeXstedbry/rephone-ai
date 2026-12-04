@@ -1,0 +1,94 @@
+{
+  "original_rows": 3000,
+  "valid_rows": 3000,
+  "rejected_rows": 0,
+  "duplicate_rows": 0,
+  "missing_values_by_column": {
+    "brand": 0,
+    "model": 0,
+    "launch_price_inr": 0,
+    "launch_year": 0,
+    "age_years": 0,
+    "city": 0,
+    "seller_type": 0,
+    "ram_gb": 0,
+    "storage_gb": 0,
+    "processor": 0,
+    "display_hz": 0,
+    "battery_health_pct": 0,
+    "camera_mp": 0,
+    "condition": 0,
+    "screen_crack": 0,
+    "scratches": 0,
+    "box": 0,
+    "charger": 0,
+    "invoice": 0,
+    "warranty": 0,
+    "network": 0,
+    "repair_history": 0,
+    "estimated_resale_price_inr": 0
+  },
+  "invalid_values_by_column": {
+    "age_years": 0,
+    "storage_gb": 0,
+    "estimated_resale_price_inr": 0,
+    "launch_price_inr": 0,
+    "launch_year": 0,
+    "ram_gb": 0,
+    "display_hz": 0,
+    "battery_health_pct": 0,
+    "camera_mp": 0,
+    "condition": 0
+  },
+  "outlier_counts_iqr_retained": {
+    "estimated_resale_price_inr": 72,
+    "age_years": 0,
+    "storage_gb": 312
+  },
+  "excluded_count": 0,
+  "excluded_rows": [],
+  "final_training_rows": 3000,
+  "columns": [
+    "brand",
+    "model",
+    "launch_price_inr",
+    "launch_year",
+    "age_years",
+    "city",
+    "seller_type",
+    "ram_gb",
+    "storage_gb",
+    "processor",
+    "display_hz",
+    "battery_health_pct",
+    "camera_mp",
+    "condition",
+    "screen_crack",
+    "scratches",
+    "box",
+    "charger",
+    "invoice",
+    "warranty",
+    "network",
+    "repair_history",
+    "estimated_resale_price_inr"
+  ],
+  "cleaning_operations": [
+    "Outliers quantified via 1.5x IQR rule and retained for full distribution fidelity (no blind outlier deletion).",
+    "Saved cleaned dataset to phones_cleaned.csv."
+  ],
+  "feature_ranges": {
+    "age_years": {
+      "min": 0.0,
+      "max": 5.0
+    },
+    "storage_gb": {
+      "min": 64.0,
+      "max": 512.0
+    },
+    "estimated_resale_price_inr": {
+      "min": 2900.0,
+      "max": 78800.0
+    }
+  }
+}

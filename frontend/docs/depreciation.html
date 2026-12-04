@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depreciation Simulator & Extrapolation Warnings — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link is-active" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Screen 5 · Future Value & Domain Bounds</span>
+      <h1>Depreciation Simulator & Extrapolation Warnings</h1>
+      <p class="doc-lead">Project saved linear models forward over 1 to 5 future years and understand why predictions beyond age 5.0 trigger mandatory extrapolation safeguards.</p>
+
+      
+<h2 id="usage">1. Using the Depreciation Simulator</h2>
+<p>Set your phone's <em>Current Age</em>, <em>Storage Tier</em>, and <em>Forecast Horizon (+1 to +5 years)</em>. Clicking or sliding triggers <code>POST /api/depreciation</code>, evaluating both saved SciPy OLS and NumPy GD models across every yearly milestone.</p>
+
+<h2 id="chart">2. Reading the Depreciation Curve</h2>
+<ul>
+  <li><strong>X-Axis:</strong> Device age in years from current age to <code>age + horizon</code>.</li>
+  <li><strong>Y-Axis:</strong> Projected resale value in INR.</li>
+  <li><strong>Colours:</strong> <span class="doc-swatch" style="background:#F05D63"></span> Solid Coral with area fill = SciPy OLS; <span class="doc-swatch" style="background:#286CBB"></span> Dashed Cobalt/Ocean Blue = NumPy GD; <span class="doc-swatch" style="background:#102F50"></span> Deep Ocean annotation = Current age marker.</li>
+  <li><strong>Shaded Ruby Zone (<code>&gt; 5.0 yrs</code>):</strong> Appears whenever <code>age + horizon &gt; 5.0</code>, highlighting extrapolated territory outside the training dataset's <code>[0, 5]</code>-year domain.</li>
+</ul>
+
+<h2 id="limits">3. Linear Depreciation Limitations</h2>
+<p>A straight line subtracts a fixed rupee slope (<code>&minus;&#8377;4,137.70/yr</code>) every year regardless of brand tier. For long projections (such as age 4 + 5 = 9 years), an unconstrained line eventually falls below &#8377;0—an explicit mathematical artefact flagged in the warning banner, never hidden or clipped silently.</p>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/depreciation_simulator_rephone_ai/code.html">Open Depreciation Simulator &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/fair-deal.html">&larr; Fair Deal Detector</a><a href="/docs/model-laboratory.html">Model Laboratory (OLS/GD) &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#usage">1. How forward projection works</a>
+<a href="#chart">2. Depreciation Curve explained (Axes & Shading)</a>
+<a href="#limits">3. Extrapolation warnings & linear limits</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

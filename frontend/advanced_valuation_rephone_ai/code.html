@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RePhone AI — NEXUS | Advanced Valuation</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/shared/js/nexus-tailwind.js"></script>
+  <link rel="stylesheet" href="/shared/css/design-tokens.css" />
+  <link rel="stylesheet" href="/shared/css/nexus.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-effects.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-editorial.css" />
+</head>
+<body data-nx-art="editorial" data-nx-theme="advanced" class="nx-universe antialiased selection:bg-mint-surface selection:text-on-mint-surface">
+
+<div class="nx-aurora-layer" aria-hidden="true"></div>
+<div class="nx-grain" aria-hidden="true"></div>
+<div class="nx-cursor-light" aria-hidden="true"></div>
+<canvas id="nx-currency-canvas" aria-hidden="true"></canvas>
+<canvas id="nx-particle-canvas" aria-hidden="true"></canvas>
+
+<header class="sticky top-4 z-40 w-full px-4 sm:px-6 xl:px-10">
+  <div class="mx-auto max-w-[1680px]">
+    <nav aria-label="Primary" class="nx-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="/overview_rephone_ai/code.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-deep-ink flex items-center justify-center shadow-md">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#EAD5A6" stroke-width="1.8"></rect>
+            <path d="M9.5 14.5L11.5 12L13 13.5L15.5 9.5" stroke="#80DDD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15.5" cy="9.5" r="1.4" fill="#F05D63"></circle>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-sm tracking-tight text-deep-ink">RePhone AI</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald">NEXUS</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/overview_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Explore</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/docs/index.html" class="nx-play-btn" aria-label="Want to play? Open Documentation and Guides">
+          <span class="nx-play-btn__label"><span class="nx-play-btn__dot" aria-hidden="true"></span><span>Want to play?</span></span>
+          <span class="nx-play-btn__orb" aria-hidden="true">
+            <svg class="nx-play-btn__arrow" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <div class="relative">
+          <button id="moreToolsBtn" type="button" onclick="document.getElementById('moreToolsMenu').classList.toggle('hidden')" class="nx-skeuo-btn px-3.5 py-1.5 rounded-full text-label-lg text-deep-ink inline-flex items-center gap-1.5">
+            <span class="hidden sm:inline">More tools</span>
+            <span class="material-symbols-outlined text-base">expand_more</span>
+          </button>
+          <div id="moreToolsMenu" class="hidden absolute right-0 mt-2 w-64 rounded-md nx-glass p-2 z-50">
+            <p class="px-3 py-1 text-label-sm uppercase text-on-surface-variant">NEXUS Modules</p>
+            <a href="/explainable_ai_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Explainable AI</span><span class="text-xs text-emerald font-mono">Additive</span></a>
+            <a href="/depreciation_simulator_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Depreciation</span><span class="text-xs text-burnt-orange font-mono">5-Yr</span></a>
+            <a href="/fair_deal_detector_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Fair Deal Detector</span><span class="text-xs text-ruby font-mono">Verdict</span></a>
+            <a href="/advanced_valuation_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm bg-deep-ink text-warm-white"><span>Advanced Studio</span><span class="text-xs text-mint font-mono">RF 22-Feat</span></a>
+            <a href="/model_retraining_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Model Retraining</span><span class="text-xs text-emerald font-mono">Pipeline</span></a>
+            <a href="/mathematical_playground_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Math Playground</span><span class="text-xs text-burnt-orange font-mono">OLS/GD</span></a>
+            <a href="/docs/index.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-emerald font-semibold hover:bg-surface-muted border-t border-border mt-1 pt-2"><span>Documentation Hub</span><span class="text-xs font-mono">20 Guides</span></a>
+          </div>
+        </div>
+        <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileDrawer').classList.toggle('hidden')" aria-label="Open navigation" class="md:hidden w-9 h-9 rounded-full bg-surface-muted text-deep-ink flex items-center justify-center"><span class="material-symbols-outlined text-lg">menu</span></button>
+      </div>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden mt-2 rounded-md nx-glass p-3 space-y-1">
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="/overview_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explore</a>
+        <a href="/explainable_ai_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explainable AI</a>
+        <a href="/depreciation_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Depreciation</a>
+        <a href="/fair_deal_detector_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Fair Deal</a>
+        <a href="/advanced_valuation_rephone_ai/code.html" class="px-3 py-2 rounded-sm bg-deep-ink text-warm-white text-label-lg">Advanced</a>
+        <a href="/model_retraining_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Retraining</a>
+        <a href="/mathematical_playground_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Math Playground</a>
+        <a href="/docs/index.html" class="px-3 py-2 rounded-sm bg-mint-surface text-on-mint-surface font-semibold text-label-lg">Guides &amp; Docs →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="nx-stage-shell pt-6 pb-20">
+  <div class="nx-trizone">
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="13" class="nx-gallery-shot -ml-9">
+          <svg viewBox="0 0 230 370" fill="none">
+            <defs>
+              <linearGradient id="advEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EAD5A6"/><stop offset="50%" stop-color="#E7EBF0"/><stop offset="100%" stop-color="#7E8794"/>
+              </linearGradient>
+              <linearGradient id="advScreen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#164F9B" stop-opacity="0.35"/><stop offset="100%" stop-color="#171B24"/>
+              </linearGradient>
+            </defs>
+            <!-- exploded hardware layers -->
+            <rect x="26" y="26" width="132" height="196" rx="26" fill="#0F141C" stroke="url(#advEdge)" stroke-width="1.8" transform="rotate(-4 92 124)"/>
+            <rect x="34" y="44" width="116" height="160" rx="20" fill="url(#advScreen)" stroke="#80DDD0" stroke-opacity="0.4" transform="rotate(-4 92 124)"/>
+            <rect x="38" y="214" width="116" height="62" rx="16" fill="#171B24" stroke="#F09AB4" stroke-width="1.4" transform="rotate(2 96 245)"/>
+            <circle cx="96" cy="246" r="18" stroke="#EAD5A6" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <circle cx="96" cy="246" r="7" fill="#C9A45A" opacity="0.8"/>
+            <path d="M158 116 H206" stroke="#164F9B" stroke-width="1.6"/>
+            <circle cx="206" cy="116" r="3.6" fill="#164F9B"/>
+            <path d="M158 250 H196 L214 232" stroke="#F05D63" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <circle cx="214" cy="232" r="3" fill="#F05D63"/>
+            <text x="42" y="290" fill="#C9A45A" font-family="Source Code Pro, monospace" font-size="8" letter-spacing="1.4">Ti · AL 7000</text>
+          </svg>
+        </div>
+
+        </div>
+    </aside>
+
+    <div class="min-w-0 space-y-6">
+      <div class="nx-page-head">
+        <div>
+          <span class="nx-kicker text-jade">22-Feature RandomForestRegressor · Live Spec Configurator</span>
+          <h1 class="font-display text-display-lg text-deep-ink mt-1.5">Advanced Valuation Studio</h1>
+          <p class="text-body-md text-on-surface-variant mt-1 max-w-xl">Brand, storage, battery chemistry, box provenance, and 5G network evaluated via the persisted 22-feature scikit-learn pipeline.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/docs/advanced-valuation.html" class="nx-doc-link">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span>
+            <span>About the 22-feature model</span>
+          </a>
+          <a href="/price_simulator_rephone_ai/code.html" class="nx-btn nx-btn-ghost !py-2 !text-[12px]">Basic studio</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Configuration -->
+        <section class="lg:col-span-7 nx-paper rounded-[4px] p-5 sm:p-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="advBrand" class="block text-[12.5px] font-semibold text-deep-ink mb-1.5">Brand (from SQLite DB)</label>
+              <select id="advBrand" onchange="updateAdv()" class="nx-select">
+                <option value="Apple" selected>Apple</option>
+                <option value="Samsung">Samsung</option>
+                <option value="OnePlus">OnePlus</option>
+                <option value="Google">Google</option>
+                <option value="Xiaomi">Xiaomi</option>
+              </select>
+            </div>
+            <div>
+              <label for="advStorage" class="block text-[12.5px] font-semibold text-deep-ink mb-1.5">Storage</label>
+              <select id="advStorage" onchange="updateAdv()" class="nx-select">
+                <option value="128">128 GB</option>
+                <option value="256" selected>256 GB</option>
+                <option value="512">512 GB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-[12.5px] font-semibold mb-1.5">
+                <label for="advAge">Device age</label><span id="advAgeVal" class="font-mono text-burnt-orange tabular-nums">1.0 yrs</span>
+              </div>
+              <div class="nx-range-field">
+                <input id="advAge" type="range" min="0.5" max="4.5" step="0.5" value="1.0" oninput="updateAdv()" aria-label="Device age" style="--nx-range-a:#A8431D;--nx-range-b:#A91F42" />
+                <div class="nx-range-ticks"><span>0.5y</span><span>2y</span><span>4.5y</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[12.5px] font-semibold mb-1.5">
+                <label for="advBat">Battery health</label><span id="advBatVal" class="font-mono text-emerald tabular-nums">94%</span>
+              </div>
+              <div class="nx-range-field">
+                <input id="advBat" type="range" min="72" max="100" step="1" value="94" oninput="updateAdv()" aria-label="Battery health" style="--nx-range-a:#0D8563;--nx-range-b:#80DDD0" />
+                <div class="nx-range-ticks"><span>72%</span><span>86%</span><span>100%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <p class="text-[12.5px] font-semibold text-deep-ink mb-2">Accessories &amp; provenance</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="nx-switch rounded-[14px] border border-[#DED4C2] bg-white/80 px-3 py-2.5">
+                <input id="advBox" type="checkbox" checked onchange="updateAdv()" />
+                <span class="nx-switch__track" aria-hidden="true"></span>
+                <span class="text-[12px] text-deep-ink leading-tight">Original box &amp; charger <span class="block font-mono text-[10px] text-sapphire">RF categorical input</span></span>
+              </label>
+              <label class="nx-switch rounded-[14px] border border-[#DED4C2] bg-white/80 px-3 py-2.5">
+                <input id="adv5G" type="checkbox" checked onchange="updateAdv()" />
+                <span class="nx-switch__track" aria-hidden="true"></span>
+                <span class="text-[12px] text-deep-ink leading-tight">5G dual-SIM variant <span class="block font-mono text-[10px] text-sapphire">RF network input</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-[18px] bg-[#F4EEE3] border border-[#E0D6C5] p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="nx-gallery-label text-on-surface-variant">Configuration ledger</p>
+              <span class="font-mono text-[10px] text-emerald" id="advLedgerState">balanced</span>
+            </div>
+            <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[11.5px]">
+              <div class="flex justify-between gap-2"><dt class="text-on-surface-variant">OLS 2-feat ref</dt><dd id="advBaseLine" class="font-mono tabular-nums text-deep-ink">—</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-on-surface-variant">Selected brand</dt><dd id="advBrandLine" class="font-mono tabular-nums text-deep-ink">Apple</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-on-surface-variant">Battery health</dt><dd id="advBatLine" class="font-mono tabular-nums text-deep-ink">94%</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-on-surface-variant">Provenance</dt><dd id="advAccLine" class="font-mono tabular-nums text-deep-ink">Box · 5G</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- Device object -->
+        <section class="lg:col-span-5">
+          <div class="nx-chrome nx-device-stage rounded-[4px] p-5 sm:p-6">
+            <div data-nx-chrome data-nx-tilt class="nx-device-frame nx-phone-3d mx-auto w-full max-w-[248px]">
+              <div class="nx-device-screen p-5 text-warm-white">
+                <div class="flex items-center justify-between text-[9.5px] font-mono">
+                  <span class="text-champagne">Device spec preview</span>
+                  <span id="advSpecBadge" class="px-2 py-0.5 rounded-full bg-mint-surface text-on-mint-surface font-semibold">256 GB</span>
+                </div>
+
+                <div class="mt-5 text-center">
+                  <span class="text-[10.5px] text-on-ink-muted block">RandomForest valuation</span>
+                  <span id="advPrice" data-nx-particle-anchor class="font-display font-extrabold text-[2.15rem] leading-none text-warm-white tabular-nums mt-1 block">—</span>
+                </div>
+
+                <div class="mt-5 flex items-center gap-4">
+                  <div class="relative w-16 h-16 shrink-0">
+                    <svg viewBox="0 0 40 40" class="w-full h-full -rotate-90" aria-hidden="true">
+                      <circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/>
+                      <circle id="advBatteryArc" cx="20" cy="20" r="16" fill="none" stroke="#80DDD0" stroke-width="3" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="6"/>
+                    </svg>
+                    <span class="absolute inset-0 grid place-items-center font-mono text-[11px]" id="advBatChip">94%</span>
+                  </div>
+                  <div class="flex-1 space-y-1.5 text-[11px] min-w-0">
+                    <div class="flex justify-between gap-2"><span class="text-on-ink-muted shrink-0">Battery</span><span class="font-mono text-mint" id="advBatChipText">94%</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-on-ink-muted shrink-0">Origin</span><span id="advAccChip" class="font-mono text-champagne truncate text-right">Box · 5G</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-on-ink-muted shrink-0">Model</span><span class="font-mono text-warm-white/75">22-Feat RF</span></div>
+                  </div>
+                </div>
+
+                <div class="mt-5 grid grid-cols-3 gap-1.5 text-center">
+                  <div class="rounded-lg bg-white/[0.05] border border-white/10 py-1.5"><span class="block text-[8.5px] text-on-ink-muted uppercase">SoC</span><span class="font-mono text-[10px]">3 nm</span></div>
+                  <div class="rounded-lg bg-white/[0.05] border border-white/10 py-1.5"><span class="block text-[8.5px] text-on-ink-muted uppercase">Cell</span><span class="font-mono text-[10px]">4,800</span></div>
+                  <div class="rounded-lg bg-white/[0.05] border border-white/10 py-1.5"><span class="block text-[8.5px] text-on-ink-muted uppercase">Glass</span><span class="font-mono text-[10px]">LTPO</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 nx-glass rounded-[4px] p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="nx-gallery-label text-emerald">Ready to list?</p>
+              <p class="text-[12px] text-on-surface-variant mt-0.5">Carry this configuration into the deal detector.</p>
+            </div>
+            <a href="/fair_deal_detector_rephone_ai/code.html" class="nx-btn nx-btn-ink !py-2 !px-3.5 !text-[11.5px] whitespace-nowrap">Audit deal</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Brand comparison -->
+      <section class="nx-glass rounded-[4px] p-5 sm:p-6">
+        <div id="advChart"></div>
+        <p class="font-mono text-[10.5px] text-on-surface-variant mt-3">Same hardware, four brand tiers, one configuration. Bars use the active accessories and battery factor.</p>
+      </section>
+    </div>
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="-13" class="nx-gallery-shot -mr-4">
+          <svg viewBox="0 0 230 320" fill="none">
+            <defs>
+              <linearGradient id="advRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EAD5A6"/><stop offset="48%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#9BA4B1"/>
+              </linearGradient>
+              <radialGradient id="advCore" cx="0.35" cy="0.3" r="0.9">
+                <stop offset="0%" stop-color="#FFF3DA"/><stop offset="55%" stop-color="#C9A45A"/><stop offset="100%" stop-color="#4A3A12"/>
+              </radialGradient>
+            </defs>
+            <path d="M0 92 H44 L70 118" stroke="#C9A45A" stroke-width="1.5"/>
+            <circle cx="0" cy="92" r="4" fill="#C9A45A"/>
+            <circle cx="132" cy="148" r="82" stroke="url(#advRing)" stroke-width="1.6" stroke-dasharray="7 5"/>
+            <circle cx="132" cy="148" r="58" fill="#171B24" stroke="#164F9B" stroke-width="2"/>
+            <circle cx="132" cy="148" r="26" fill="url(#advCore)"/>
+            <circle cx="132" cy="148" r="10" fill="#10141C" stroke="#EAD5A6"/>
+            <circle cx="195" cy="86" r="9" fill="#F09AB4" opacity="0.9"/>
+            <path d="M195 95 V122" stroke="#F09AB4" stroke-width="1.1" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+
+        <div data-nx-parallax="8" class="nx-holo rounded-[18px] p-3.5 text-warm-white">
+          <p class="nx-gallery-label text-rose">Material layer</p>
+          <p class="font-display font-bold text-sm mt-1">Brushed chrome + jade</p>
+        </div>
+
+        <div data-nx-parallax="-5" class="nx-iridescent rounded-[18px] p-3">
+          <p class="nx-gallery-label text-deep-ink/70">Surface</p>
+          <p class="font-mono text-[11px] text-deep-ink mt-1">iridescent · 6 layers</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="/shared/js/nav.js"></script>
+<script src="/shared/js/api.js"></script>
+<script src="/shared/js/nexus-charts.js"></script>
+<script src="/shared/js/nexus-backend.js"></script>
+<script src="/shared/js/currency-rain.js"></script>
+<script src="/shared/js/particle-engine.js"></script>
+<script src="/shared/js/pointer-effects.js"></script>
+<script src="/shared/js/device-environment.js"></script>
+
+</body>
+</html>

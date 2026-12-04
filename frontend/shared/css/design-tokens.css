@@ -1,0 +1,108 @@
+/* ==========================================================================
+   REPHONE AI — NEXUS LUXURY | Design Tokens
+   Single source of truth for colour, surface, radius, elevation and motion.
+   ========================================================================== */
+
+:root {
+  /* ---- Refined Luxury Jewel, Metallic & Ivory Palette ---- */
+  --nx-ruby: #A91F42;
+  --nx-deep-crimson: #751B35;
+  --nx-coral: #F05D63;
+  --nx-burgundy: #4F172A;
+  --nx-dark-ruby: #4F172A;
+  --nx-tangerine: #E87448;
+  --nx-sapphire: #164F9B;
+  --nx-deep-ocean: #102F50;
+  --nx-cobalt: #286CBB;
+  --nx-turquoise: #25B8B0;
+  --nx-deep-teal: #126D68;
+  --nx-aqua: #80DDD0;
+  --nx-champagne: #EAD5A6;
+  --nx-gold: #C9A45A;
+  --nx-warm-silver: #DDE1E4;
+  --nx-emerald: #0D8563;
+  --nx-jade: #25B8B0;
+  --nx-mint: #80DDD0;
+  --nx-rose: #F09AB4;
+  --nx-magenta: #A91F42;
+  --nx-fuchsia: #E05FA8;
+  --nx-lime: #C2DC62;
+  --nx-warm-white: #FAF7F1;
+  --nx-ivory: #FAF7F1;
+  --nx-warm-cream: #F6EFE2;
+  --nx-deep-ink: #171B24;
+  --nx-dark-emerald: #102F50;
+  --nx-ink-line: #2A303C;
+
+  /* ---- Semantic algorithm identities ---- */
+  /* OLS: Ruby / Coral / Champagne */
+  --nx-ols-1: var(--nx-ruby);
+  --nx-ols-2: var(--nx-coral);
+  --nx-ols-3: var(--nx-champagne);
+
+  /* Gradient Descent: Turquoise / Deep Teal / Aqua */
+  --nx-gd-1: var(--nx-turquoise);
+  --nx-gd-2: var(--nx-deep-teal);
+  --nx-gd-3: var(--nx-aqua);
+
+  /* Advanced Valuation: Royal Sapphire / Warm Silver / Turquoise */
+  --nx-valuation-1: var(--nx-sapphire);
+  --nx-valuation-2: var(--nx-warm-silver);
+  --nx-valuation-3: var(--nx-turquoise);
+
+  /* Explainable AI: Ruby / Turquoise / Champagne */
+  --nx-xai-1: var(--nx-ruby);
+  --nx-xai-2: var(--nx-turquoise);
+  --nx-xai-3: var(--nx-champagne);
+
+  /* Depreciation: Vivid Coral / Deep Ocean Blue */
+  --nx-depreciation-1: var(--nx-coral);
+  --nx-depreciation-2: var(--nx-deep-ocean);
+
+  /* Fair Deal: Emerald / Polished Gold / Ruby */
+  --nx-fair-1: #0D8563;
+  --nx-fair-2: var(--nx-gold);
+  --nx-fair-3: var(--nx-ruby);
+
+  /* ---- Text ---- */
+  --nx-text: #171B24;
+  --nx-text-soft: #484E5C;
+  --nx-text-faint: #777D8B;
+  --nx-text-inverse: #FAF7F1;
+  --nx-text-inverse-soft: #CFC9BE;
+
+  /* ---- Surfaces ---- */
+  --nx-surface: #FAF7F1;
+  --nx-surface-raised: #FFFFFF;
+  --nx-surface-sunken: #F2EBE0;
+  --nx-surface-ink: #171B24;
+  --nx-border: #E2DACB;
+  --nx-border-strong: #D6CCB9;
+  --nx-border-ink: rgba(234, 213, 166, 0.22);
+
+  /* ---- Differentiated radii (per brief) ---- */
+  --nx-radius-major: 32px;      /* 28–36px major panels */
+  --nx-radius-standard: 22px;   /* 20–26px standard panels */
+  --nx-radius-input: 14px;      /* 12–18px inputs */
+  --nx-radius-button: 18px;     /* 14–20px buttons */
+
+  /* ---- Elevation: coherent light from top-left ---- */
+  --nx-lift-1: 0 2px 6px -2px rgba(23, 27, 36, 0.10), 0 8px 18px -12px rgba(23, 27, 36, 0.14);
+  --nx-lift-2: 0 10px 28px -14px rgba(23, 27, 36, 0.22), 0 2px 8px -4px rgba(23, 27, 36, 0.08);
+  --nx-lift-3: 0 28px 60px -26px rgba(23, 27, 36, 0.34), 0 6px 18px -12px rgba(23, 27, 36, 0.16);
+  --nx-lift-ink: 0 30px 70px -28px rgba(7, 10, 15, 0.72);
+  --nx-inset-soft: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* ---- Motion ---- */
+  --nx-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nx-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --nx-fast: 160ms;
+  --nx-mid: 320ms;
+  --nx-slow: 620ms;
+
+  /* ---- Pointer state (updated by device-environment.js) ---- */
+  --nx-lx: 32%;
+  --nx-ly: 24%;
+  --nx-mx: 50vw;
+  --nx-my: 30vh;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Selection & Database Catalogue — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link is-active" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Catalogue Logic · Dependent Variant Integrity</span>
+      <h1>Phone Selection & Database Catalogue</h1>
+      <p class="doc-lead">How RePhone AI enforces strict Brand -> Model -> Regional Variant -> Storage/RAM -> Verified Chipset dependency rules without inventing impossible hardware configurations.</p>
+
+      
+<h2 id="catalogue">1. SQLite Catalogue Structure</h2>
+<p>Tables <code>phone_catalog</code> and <code>phone_variants</code> hold <strong>681</strong> verified variant entries spanning <strong>11 brands</strong>, <strong>38 models</strong>, and <strong>10 regional hardware editions</strong>. Each variant links to its official OEM datasheet record and tracks <code>completeness_pct</code>, verification status, and any conflicts found against the synthetic CSV.</p>
+
+<h2 id="strict-cascade">2. Strict Dependent Cascade (No Impossible Combinations)</h2>
+<ol>
+  <li><strong>Brand Selection (<code>GET /api/phones/brands</code>):</strong> Immediately clears any stale Model, Regional Variant, Storage/RAM, and Chipset displays before fetching matching models via <code>GET /api/phones/search</code>.</li>
+  <li><strong>Model Selection (<code>GET /api/phones/{id}/variants</code>):</strong> Queries only valid regional variants and real <code>(storage_gb, ram_gb)</code> tiers attached to that exact model.</li>
+  <li><strong>Synchronized Storage Selector:</strong> In Catalogue Mode, the <em>Storage (GB)</em> dropdown only lists verified storage options that actually exist for the selected model and region—impossible tiers (like choosing 512 GB on a 128 GB-only phone) are excluded.</li>
+  <li><strong>Verified Chipset Readout:</strong> Automatically displays the OEM-verified SoC (e.g., Apple A15 Bionic, Samsung Exynos 2200 vs. Qualcomm Snapdragon 8 Gen 1), never exposing an unrelated global processor dropdown.</li>
+</ol>
+
+<h2 id="missing-specs">3. Unavailable RAM, CSV Conflicts &amp; Custom Phone Mode</h2>
+<ul>
+  <li><strong>Missing RAM handling:</strong> If a catalogue variant lacks a recorded RAM size, the UI displays <code>RAM specification unavailable</code> rather than inventing a guess.</li>
+  <li><strong>Dataset conflict transparency:</strong> All 3,000 rows in the synthetic primary CSV have randomized processors (12 chips cross-assigned across models). RePhone AI logs <strong>662</strong> detected conflicts in SQLite table <code>data_conflicts</code> and displays a <code>CSV conflict logged</code> badge honestly.</li>
+  <li><strong>Custom Phone Mode:</strong> Clicking <strong>+ Custom Phone Mode</strong> unlocks free manual brand, model, chipset, RAM, and storage inputs labeled <em>User supplied &middot; Unverified</em> so custom data never pollutes the verified SQLite catalogue.</li>
+</ul>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/price_simulator_rephone_ai/code.html">Try Phone Selector &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/evaluator-guide.html">&larr; Evaluator Walkthrough</a><a href="/docs/price-simulator.html">Price Simulator &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#catalogue">1. SQLite catalogue & variant count</a>
+<a href="#strict-cascade">2. Strict RAM, Storage & Chipset validation</a>
+<a href="#missing-specs">3. Missing RAM, conflicts & Custom Phone Mode</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

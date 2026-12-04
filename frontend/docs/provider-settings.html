@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>External Provider Settings & Status Guide — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link is-active" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Integrations · Environment Configuration</span>
+      <h1>External Provider Settings & Status Guide</h1>
+      <p class="doc-lead">How optional external hardware specification and marketplace APIs are configured safely via environment variables—and how RePhone AI behaves when credentials are disabled or unavailable.</p>
+
+      
+<h2 id="overview">1. Provider Priority &amp; Safe Degradation</h2>
+<p>RePhone AI implements a multi-tier Device Intelligence priority chain without hardcoding secrets, fabricating credentials, or performing unauthorized HTML scraping. Note that <strong>Google Custom Search JSON API</strong> is intentionally excluded because it is closed to new customers and scheduled for sunset.</p>
+
+<h2 id="env-vars">2. Registered Providers &amp; Required Environment Variables</h2>
+<div class="doc-table-wrap">
+  <table class="doc-table">
+    <thead><tr><th>Provider</th><th>Env Vars Required</th><th>How to Obtain &amp; Enable</th><th>Enabled vs. Disabled Behavior</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Priority 2: Official OEM Registry</strong><br>(<code>manufacturer_provider.py</code>)</td>
+        <td>None (Built-in first-party mapping)</td>
+        <td>Active by default for all 38 models &amp; 10 regional editions.</td>
+        <td>Supplies verified SoC, chipset family, battery mAh &amp; OEM datasheet URLs offline.</td>
+      </tr>
+      <tr>
+        <td><strong>Priority 3: Licensed Phone Spec API</strong><br>(<code>phone_spec_provider.py</code>)</td>
+        <td><code>PHONE_SPEC_API_URL</code><br><code>PHONE_SPEC_API_KEY</code></td>
+        <td>Obtain URL + API key from your licensed mobile specification vendor and export them before starting Uvicorn.</td>
+        <td><strong>Enabled:</strong> Queries missing variant SoC specs.<br><strong>Disabled:</strong> Reports <code>missing_credentials</code> cleanly; skips HTTP calls.</td>
+      </tr>
+      <tr>
+        <td><strong>Priority 4: Vertex AI Search Adapter</strong><br>(<code>web_search_provider.py</code>)</td>
+        <td><code>VERTEX_SEARCH_PROJECT_ID</code><br><code>VERTEX_SEARCH_ENGINE_ID</code><br><code>VERTEX_SEARCH_ACCESS_TOKEN</code></td>
+        <td>Create a Vertex AI Search app in Google Cloud restricted to manufacturer domains and supply project/engine/token env vars.</td>
+        <td><strong>Enabled:</strong> Extracts sanitized SoC candidates requiring review.<br><strong>Disabled:</strong> Reports <code>missing_credentials</code> cleanly.</td>
+      </tr>
+      <tr>
+        <td><strong>Marketplace: eBay Browse API</strong><br>(<code>ebay_browse_provider.py</code>)</td>
+        <td><code>EBAY_OAUTH_TOKEN</code><br>Optional: <code>EBAY_MARKETPLACE_ID</code> (default <code>EBAY_IN</code>)</td>
+        <td>Register an eBay Developer application and supply an OAuth Browse API bearer token via environment variable.</td>
+        <td><strong>Enabled:</strong> Fetches active listings strictly labeled <em>Current asking prices</em> (isolated from ML training).<br><strong>Disabled:</strong> Returns <code>0</code> listings without fabrication.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="statuses">3. Standardized Provider Status States</h2>
+<ul>
+  <li><strong>Connected:</strong> Credentials present and endpoint responded cleanly.</li>
+  <li><strong>Missing credentials / Disabled:</strong> Required env vars omitted; external calls skipped cleanly.</li>
+  <li><strong>Authentication failed:</strong> Provider returned HTTP 401/403 (check token expiry/scopes).</li>
+  <li><strong>Rate limited:</strong> Provider returned HTTP 429; back off and retry later.</li>
+  <li><strong>Temporarily unavailable:</strong> Timeout, DNS, or HTTP 5xx error; local SQLite catalogue continues uninterrupted.</li>
+</ul>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/dataset_explorer_rephone_ai/code.html">View Live Provider Status &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/data-and-limitations.html">&larr; Data & Limitations</a><a href="/docs/technical-architecture.html">Technical Architecture &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#overview">1. Provider architecture & priority</a>
+<a href="#env-vars">2. Providers, env vars & credentials</a>
+<a href="#statuses">3. Provider status indicators explained</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Environment files (keep documented examples)
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Python environments & caches
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS, editor & deploy tool clutter
+.DS_Store
+.build/
+.freebuff/
+.vercel/
+
+# User uploads and local backups/screenshots (backend/data/rephone.db is kept tracked for serverless bundle)
+backend/data/user_contributed/
+backups/
+frontend_backup/

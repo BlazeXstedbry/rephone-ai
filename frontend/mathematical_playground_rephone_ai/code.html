@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RePhone AI — NEXUS | Mathematical Playground</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/shared/js/nexus-tailwind.js"></script>
+  <link rel="stylesheet" href="/shared/css/design-tokens.css" />
+  <link rel="stylesheet" href="/shared/css/nexus.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-effects.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-editorial.css" />
+</head>
+<body data-nx-art="editorial" data-nx-theme="math" class="nx-universe antialiased selection:bg-mint-surface selection:text-on-mint-surface">
+
+<div class="nx-aurora-layer" aria-hidden="true"></div>
+<div class="nx-grain" aria-hidden="true"></div>
+<div class="nx-cursor-light" aria-hidden="true"></div>
+<canvas id="nx-currency-canvas" aria-hidden="true"></canvas>
+<canvas id="nx-particle-canvas" aria-hidden="true"></canvas>
+
+<header class="sticky top-4 z-40 w-full px-4 sm:px-6 xl:px-10">
+  <div class="mx-auto max-w-[1680px]">
+    <nav aria-label="Primary" class="nx-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="/overview_rephone_ai/code.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-deep-ink flex items-center justify-center shadow-md">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#EAD5A6" stroke-width="1.8"></rect>
+            <path d="M9.5 14.5L11.5 12L13 13.5L15.5 9.5" stroke="#80DDD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15.5" cy="9.5" r="1.4" fill="#F05D63"></circle>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-sm tracking-tight text-deep-ink">RePhone AI</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald">NEXUS</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/overview_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Explore</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/docs/index.html" class="nx-play-btn" aria-label="Want to play? Open Documentation and Guides">
+          <span class="nx-play-btn__label"><span class="nx-play-btn__dot" aria-hidden="true"></span><span>Want to play?</span></span>
+          <span class="nx-play-btn__orb" aria-hidden="true">
+            <svg class="nx-play-btn__arrow" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <div class="relative">
+          <button id="moreToolsBtn" type="button" onclick="document.getElementById('moreToolsMenu').classList.toggle('hidden')" class="nx-skeuo-btn px-3.5 py-1.5 rounded-full text-label-lg text-deep-ink inline-flex items-center gap-1.5">
+            <span class="hidden sm:inline">More tools</span>
+            <span class="material-symbols-outlined text-base">expand_more</span>
+          </button>
+          <div id="moreToolsMenu" class="hidden absolute right-0 mt-2 w-64 rounded-md nx-glass p-2 z-50">
+            <p class="px-3 py-1 text-label-sm uppercase text-on-surface-variant">NEXUS Modules</p>
+            <a href="/explainable_ai_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Explainable AI</span><span class="text-xs text-emerald font-mono">Additive</span></a>
+            <a href="/depreciation_simulator_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Depreciation</span><span class="text-xs text-burnt-orange font-mono">5-Yr</span></a>
+            <a href="/fair_deal_detector_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Fair Deal Detector</span><span class="text-xs text-ruby font-mono">Verdict</span></a>
+            <a href="/advanced_valuation_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Advanced Studio</span><span class="text-xs text-emerald font-mono">RF 22-Feat</span></a>
+            <a href="/model_retraining_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Model Retraining</span><span class="text-xs text-emerald font-mono">Pipeline</span></a>
+            <a href="/mathematical_playground_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm bg-deep-ink text-warm-white"><span>Math Playground</span><span class="text-xs text-tangerine font-mono">OLS/GD</span></a>
+            <a href="/docs/index.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-emerald font-semibold hover:bg-surface-muted border-t border-border mt-1 pt-2"><span>Documentation Hub</span><span class="text-xs font-mono">20 Guides</span></a>
+          </div>
+        </div>
+        <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileDrawer').classList.toggle('hidden')" aria-label="Open navigation" class="md:hidden w-9 h-9 rounded-full bg-surface-muted text-deep-ink flex items-center justify-center"><span class="material-symbols-outlined text-lg">menu</span></button>
+      </div>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden mt-2 rounded-md nx-glass p-3 space-y-1">
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="/overview_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explore</a>
+        <a href="/explainable_ai_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explainable AI</a>
+        <a href="/depreciation_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Depreciation</a>
+        <a href="/fair_deal_detector_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Fair Deal</a>
+        <a href="/advanced_valuation_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Advanced</a>
+        <a href="/model_retraining_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Retraining</a>
+        <a href="/mathematical_playground_rephone_ai/code.html" class="px-3 py-2 rounded-sm bg-deep-ink text-warm-white text-label-lg">Math Playground</a>
+        <a href="/docs/index.html" class="px-3 py-2 rounded-sm bg-mint-surface text-on-mint-surface font-semibold text-label-lg">Guides &amp; Docs →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="nx-stage-shell pt-6 pb-20">
+  <div class="nx-trizone nx-trizone-wide">
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="12" class="nx-gallery-shot -ml-8">
+          <svg viewBox="0 0 220 320" fill="none">
+            <defs>
+              <linearGradient id="mathCurve" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#A91F42"/><stop offset="55%" stop-color="#A91F42"/><stop offset="100%" stop-color="#0D8563"/>
+              </linearGradient>
+            </defs>
+            <path d="M34 262 H196" stroke="#171B24" stroke-width="1.2"/>
+            <path d="M52 282 V34" stroke="#171B24" stroke-width="1.2"/>
+            <path d="M56 238 C104 210, 132 150, 160 92 C172 70, 182 54, 190 44" stroke="url(#mathCurve)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M56 238 C110 214, 140 160, 168 106" stroke="#0D8563" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.6"/>
+            <circle cx="140" cy="145" r="5.5" fill="#EAD5A6" stroke="#171B24" stroke-width="1.4"/>
+            <path d="M140 145 L172 120" stroke="#171B24" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="176" y="118" fill="#171B24" font-family="Source Code Pro, monospace" font-size="9">−∇J</text>
+            <text x="34" y="284" fill="#4A4E58" font-family="Source Code Pro, monospace" font-size="8">ITERATION →</text>
+            <text x="14" y="44" fill="#4A4E58" font-family="Source Code Pro, monospace" font-size="8" transform="rotate(-90 14 44)">COST J(θ) →</text>
+          </svg>
+        </div>
+        <div data-nx-parallax="-8" class="nx-clay p-3.5 -ml-2 max-w-[186px]">
+          <p class="nx-gallery-label text-emerald">Sandbox Safety</p>
+          <p class="font-display font-bold text-sm text-deep-ink mt-1">100% Isolated</p>
+          <p class="text-[11px] text-on-surface-variant mt-1">Production OLS &amp; GD artifacts are never overwritten.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0 space-y-6">
+      <div class="nx-page-head">
+        <div>
+          <span class="nx-kicker text-emerald">Interactive Optimization Sandbox · Live NumPy Backend</span>
+          <h1 class="font-display text-display-lg text-deep-ink mt-1.5">Mathematical Playground</h1>
+          <p class="text-body-md text-on-surface-variant mt-1 max-w-2xl">
+            Run isolated NumPy Gradient Descent experiments with custom learning rates, iterations, and initial parameter guesses against the 3,000-row dataset, and compare directly to analytical SciPy OLS.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/docs/mathematical-playground.html" class="nx-doc-link">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span>
+            <span>Learn the mathematics</span>
+          </a>
+          <button type="button" onclick="resetMath()" class="nx-btn nx-btn-ghost !py-2 !text-[12px] whitespace-nowrap">Reset defaults</button>
+        </div>
+      </div>
+
+      <!-- Divergence / Non-Convergence Alert Banner -->
+      <div id="mathWarnBanner" class="hidden rounded-[4px] border border-ruby/50 bg-peach-surface/90 p-4 text-xs text-deep-ink flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-ruby text-lg shrink-0" aria-hidden="true">error</span>
+        <div id="mathWarnText" class="leading-relaxed">Unstable learning rate detected.</div>
+      </div>
+
+      <!-- Live Equation & Readout Banner -->
+      <section class="nx-glass-dark rounded-[4px] p-5 sm:p-6 text-warm-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="nx-gallery-label text-champagne">Learned Experimental Equation vs. SciPy OLS Optimum</span>
+          <span id="mathStatusBadge" class="nx-status nx-status--ok">Running isolated NumPy solver…</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-deep-ink p-3.5 rounded-[16px] border border-emerald/35">
+            <span class="font-mono text-[10px] uppercase text-mint block mb-1">Experimental NumPy GD Formula</span>
+            <p id="mathEq" class="font-mono text-[13.5px] sm:text-[15px] text-mint overflow-x-auto whitespace-nowrap">Loading experiment…</p>
+          </div>
+          <div class="bg-deep-ink p-3.5 rounded-[16px] border border-tangerine/35">
+            <span class="font-mono text-[10px] uppercase text-tangerine block mb-1">Production SciPy OLS Reference</span>
+            <p id="mathOlsRefEq" class="font-mono text-[13.5px] sm:text-[15px] text-champagne overflow-x-auto whitespace-nowrap">Loading OLS reference…</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+          <div class="nx-stat !bg-white/[0.05] !border-white/10">
+            <span id="mathSampleLabel" class="nx-stat__label text-mint">GD Prediction</span>
+            <span id="mathSample" class="nx-stat__value text-warm-white tabular-nums">—</span>
+          </div>
+          <div class="nx-stat !bg-white/[0.05] !border-white/10">
+            <span class="nx-stat__label text-tangerine">OLS Reference</span>
+            <span id="mathOlsSample" class="nx-stat__value text-champagne tabular-nums">—</span>
+          </div>
+          <div class="nx-stat !bg-white/[0.05] !border-white/10">
+            <span class="nx-stat__label text-mint">|GD − OLS| Drift</span>
+            <span id="mathDrift" class="nx-stat__value text-warm-white tabular-nums">—</span>
+          </div>
+          <div class="nx-stat !bg-white/[0.05] !border-white/10">
+            <span class="nx-stat__label text-mint">Iterations / Final J(θ)</span>
+            <span id="mathR2" class="nx-stat__value text-warm-white tabular-nums !text-base">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls + Charts 1 & 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section class="lg:col-span-5 nx-neumorph rounded-[4px] p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-[15px] text-deep-ink">Optimization &amp; Initial Guess Controls</h2>
+            <span class="nx-chip">POST /api/math/experiment</span>
+          </div>
+
+          <!-- Quick Learning Rate Presets -->
+          <div class="space-y-1.5">
+            <span class="block font-mono text-[10px] uppercase text-on-surface-variant">Quick Regime Presets</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyMathPreset(0.01, 150)" class="nx-chip hover:!border-emerald">Slow (α=0.01)</button>
+              <button type="button" onclick="applyMathPreset(0.08, 300)" class="nx-chip hover:!border-emerald">Optimal (α=0.08)</button>
+              <button type="button" onclick="applyMathPreset(0.45, 200)" class="nx-chip hover:!border-emerald">Fast (α=0.45)</button>
+              <button type="button" onclick="applyMathPreset(2.15, 60)" class="nx-chip !border-ruby/40 !text-ruby hover:!bg-peach-surface">Unstable Diverge (α=2.15)</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[12.5px] font-semibold mb-1">
+              <label for="mathLr">Learning Rate (α)</label><span id="mathLrVal" class="font-mono text-emerald tabular-nums">0.080</span>
+            </div>
+            <input id="mathLr" type="range" min="0.005" max="2.30" step="0.005" value="0.08" oninput="updateMath()" class="w-full accent-emerald cursor-pointer" />
+            <div class="flex justify-between font-mono text-[10px] text-on-surface-variant"><span>0.005 (tiny)</span><span>1.00</span><span>2.30 (diverges)</span></div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[12.5px] font-semibold mb-1">
+              <label for="mathIter">Max Iterations (Epochs)</label><span id="mathIterVal" class="font-mono text-burnt-orange tabular-nums">300</span>
+            </div>
+            <input id="mathIter" type="range" min="10" max="1500" step="10" value="300" oninput="updateMath()" class="w-full accent-coral cursor-pointer" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1 border-t border-border">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="mathAge">Test Age</label><span id="mathAgeVal" class="font-mono text-ruby">2.0y</span>
+              </div>
+              <input id="mathAge" type="range" min="0" max="5" step="0.5" value="2.0" oninput="updateMath()" class="w-full accent-ruby cursor-pointer" />
+            </div>
+            <div>
+              <label for="mathStorage" class="block text-xs font-semibold mb-1">Test Storage</label>
+              <select id="mathStorage" onchange="updateMath()" class="nx-select !py-1.5 !text-xs font-mono">
+                <option value="64">64 GB</option>
+                <option value="128" selected>128 GB</option>
+                <option value="256">256 GB</option>
+                <option value="512">512 GB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-border space-y-3">
+            <p class="font-mono text-[10px] uppercase text-on-surface-variant font-semibold">Starting Parameter Guess (Raw INR Space)</p>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="mb0">Initial Intercept b₀</label><span id="mb0Val" class="font-mono text-deep-ink tabular-nums">₹20,000</span>
+              </div>
+              <input id="mb0" type="range" min="0" max="50000" step="1000" value="20000" oninput="updateMath()" class="w-full accent-emerald cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="mb1">Initial Age Coeff b₁</label><span id="mb1Val" class="font-mono text-ruby tabular-nums">₹0/yr</span>
+              </div>
+              <input id="mb1" type="range" min="-10000" max="2000" step="250" value="0" oninput="updateMath()" class="w-full accent-ruby cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <label for="mb2">Initial Storage Coeff b₂</label><span id="mb2Val" class="font-mono text-emerald tabular-nums">₹0/GB</span>
+              </div>
+              <input id="mb2" type="range" min="-100" max="100" step="5" value="0" oninput="updateMath()" class="w-full accent-emerald cursor-pointer" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Live Mathematical Charts -->
+        <div class="lg:col-span-7 space-y-5">
+          <section class="nx-glass rounded-[4px] p-5 sm:p-6">
+            <span class="nx-gallery-label text-emerald block mb-1">Chart 01 · Cost Function J(θ) vs. Iteration</span>
+            <div id="mathChart" class="min-h-[235px]"></div>
+          </section>
+
+          <section class="nx-paper rounded-[4px] p-5 sm:p-6">
+            <span class="nx-gallery-label text-burnt-orange block mb-1">Chart 02 · Standardized Parameter Trajectory (θ₀, θ₁, θ₂)</span>
+            <div id="mathParamChart" class="min-h-[235px]"></div>
+          </section>
+
+          <section class="nx-glass rounded-[4px] p-5 sm:p-6">
+            <span class="nx-gallery-label text-turquoise block mb-1">Chart 03 · Experiment GD vs. Analytical OLS Prediction</span>
+            <div id="mathPredChart" class="min-h-[210px]"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- First-Year Student Mathematical Concept Guide (All 9 Required Concepts) -->
+      <section class="nx-paper rounded-[4px] p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span class="nx-kicker text-emerald">First-Year Engineering Reference</span>
+            <h2 class="font-display font-bold text-headline-md text-deep-ink mt-1">9 Core Concepts Behind Linear Valuation</h2>
+          </div>
+          <a href="/docs/mathematical-playground.html" class="font-mono text-[11px] text-emerald hover:underline">Full derivations in Docs →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-emerald font-bold uppercase">01 · Linear Regression</p>
+            <p class="text-on-surface-variant leading-relaxed">Models resale price as a weighted straight-line sum of input features: <span class="font-mono text-deep-ink">P̂ = b₀ + b₁·Age + b₂·Storage</span>.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-burnt-orange font-bold uppercase">02 · Coefficients (Slopes b₁, b₂)</p>
+            <p class="text-on-surface-variant leading-relaxed">How much predicted price changes per 1-unit increase in a feature when holding all other features constant (e.g., <span class="font-mono text-deep-ink">b₁ ≈ −₹4,138/yr</span>).</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-ruby font-bold uppercase">03 · Intercept (b₀)</p>
+            <p class="text-on-surface-variant leading-relaxed">The baseline rupee starting point (<span class="font-mono text-deep-ink">₹30,898</span>) when <span class="font-mono">Age = 0</span> and <span class="font-mono">Storage = 0</span> before applying feature slopes.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-emerald font-bold uppercase">04 · Cost Function J(θ)</p>
+            <p class="text-on-surface-variant leading-relaxed">A single number measuring how wrong the model currently is across all <span class="font-mono">N = 3,000</span> phones: <span class="font-mono text-deep-ink">J(θ) = (1/2N) Σ(P̂ᵢ − yᵢ)²</span>.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-burnt-orange font-bold uppercase">05 · Mean Squared Error (MSE)</p>
+            <p class="text-on-surface-variant leading-relaxed">The average squared rupee gap <span class="font-mono text-deep-ink">(1/N) Σ(P̂ᵢ − yᵢ)²</span>. Squaring makes errors positive and penalizes large misses heavily.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-ruby font-bold uppercase">06 · Gradient (∇J(θ))</p>
+            <p class="text-on-surface-variant leading-relaxed">The vector of partial derivatives pointing uphill in error space. Stepping in <span class="font-mono text-deep-ink">−∇J(θ)</span> moves parameters downhill toward lower error.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-emerald font-bold uppercase">07 · Learning Rate (α)</p>
+            <p class="text-on-surface-variant leading-relaxed">Controls step size per update. Too small (<span class="font-mono">0.005</span>) crawls slowly; too large (<span class="font-mono">&gt; 2.0</span>) overshoots the valley and diverges!</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-burnt-orange font-bold uppercase">08 · Iterations (Epochs)</p>
+            <p class="text-on-surface-variant leading-relaxed">Each full pass over the training matrix <span class="font-mono">X</span> that computes predictions, errors, gradients, and updates <span class="font-mono">θ</span> once.</p>
+          </div>
+          <div class="rounded-[18px] bg-white/80 border border-border p-4 space-y-1">
+            <p class="font-mono text-[10.5px] text-ruby font-bold uppercase">09 · Convergence</p>
+            <p class="text-on-surface-variant leading-relaxed">Reached when step-to-step cost improvement <span class="font-mono">|Jₜ − Jₜ₋₁| &lt; 10⁻¹²</span>, arriving at the exact same minimum as analytical SciPy OLS.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="-12" class="nx-gallery-shot -mr-5">
+          <svg viewBox="0 0 220 280" fill="none">
+            <circle cx="118" cy="112" r="64" stroke="#25B8B0" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <circle cx="118" cy="112" r="42" stroke="#C9A45A" stroke-width="1.3"/>
+            <text x="86" y="118" fill="#171B24" font-family="Source Code Pro, monospace" font-weight="700" font-size="16">∇J(θ)</text>
+            <path d="M118 48 V26" stroke="#0D8563" stroke-width="1.4"/>
+            <circle cx="118" cy="26" r="3" fill="#0D8563"/>
+            <path d="M0 150 H34" stroke="#A91F42" stroke-width="1.3"/>
+            <circle cx="0" cy="150" r="3" fill="#A91F42"/>
+          </svg>
+        </div>
+        <div data-nx-parallax="7" class="nx-holo rounded-[18px] p-3.5 text-warm-white">
+          <p class="nx-gallery-label text-mint">Objective</p>
+          <p class="font-mono text-[11px] mt-1">min ‖Xβ − y‖²</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="/shared/js/nav.js"></script>
+<script src="/shared/js/api.js"></script>
+<script src="/shared/js/nexus-charts.js"></script>
+<script src="/shared/js/nexus-backend.js"></script>
+<script src="/shared/js/currency-rain.js"></script>
+<script src="/shared/js/particle-engine.js"></script>
+<script src="/shared/js/pointer-effects.js"></script>
+<script src="/shared/js/device-environment.js"></script>
+
+</body>
+</html>

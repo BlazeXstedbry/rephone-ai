@@ -1,0 +1,12 @@
+/* Shared accessibility & reduced-motion guard for RePhone AI — Multiverse */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-blob,
+  .particle-dot {
+    animation: none !important;
+  }
+  .phone-3d,
+  .phone-3d:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}

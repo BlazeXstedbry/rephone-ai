@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Understanding Predictions, R² & Error Bands — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link is-active" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Interpretation Guide · Metrics & Uncertainty</span>
+      <h1>Understanding Predictions, R² & Error Bands</h1>
+      <p class="doc-lead">Plain-language guide to MAE, RMSE, R², empirical P10–P90 residual ranges, and why 2-feature linear regression (R² = 0.1900) behaves differently from 22-feature RandomForest (R² = 0.9724).</p>
+
+      
+<h2 id="r2-meaning">1. MAE, RMSE &amp; R² Explained</h2>
+<ul>
+  <li><strong>MAE (Mean Absolute Error):</strong> Average rupee mistake on the unseen 600-row test split. Lower is better (<code>&#8377;9,024.43</code> for 2-feature OLS/GD vs. <code>&#8377;1,231.71</code> for 22-feature RandomForest).</li>
+  <li><strong>RMSE (Root Mean Squared Error):</strong> Penalizes large mistakes more heavily (<code>&#8377;10,889.19</code> for baseline vs. <code>&#8377;2,011.00</code> for RandomForest).</li>
+  <li><strong>R² (Coefficient of Determination):</strong> Goodness-of-fit showing how much target variance the model explains—<em>not</em> classification accuracy. Baseline 2-feature OLS achieves <code>0.1900</code> while 22-feature RandomForest achieves <code>0.9724</code>.</li>
+</ul>
+
+<h2 id="error-band">2. 80% Empirical Validation-Error Range</h2>
+<p>RePhone AI takes the real 10th and 90th percentile errors measured on the held-out 600-row test set and adds them to your prediction rather than assuming bell-curve Gaussian errors:</p>
+<div class="doc-formula">Baseline OLS 80% Test Quantile Offsets:  [&minus;&#8377;12,150.92, +&#8377;15,370.94]
+RandomForest 80% Test Quantile Offsets:  [&minus;&#8377;2,163.00, +&#8377;2,294.00]</div>
+
+<h2 id="linear-vs-rf">3. Why OLS Storage Coefficient Is Slightly Negative (&#8722;&#8377;0.32/GB)</h2>
+<p>In the unadjusted 2-feature fit across all 3,000 synthetic phones, older mid-range phones in the sample happen to include 256 GB / 512 GB tiers alongside newer budget phones. Without controlling for brand or launch price, a 2-feature linear model absorbs that cross-brand mix! The 22-feature RandomForest controls for brand, model, and launch price and separates storage tiers cleanly.</p>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/model_laboratory_rephone_ai/code.html">Inspect Held-Out Metrics &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/price-simulator.html">&larr; Price Simulator</a><a href="/docs/advanced-valuation.html">Advanced RF Studio &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#r2-meaning">1. What MAE, RMSE & R² tell you</a>
+<a href="#error-band">2. 80% Empirical Validation-Error Range</a>
+<a href="#linear-vs-rf">3. Why OLS Storage slope is slightly negative</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

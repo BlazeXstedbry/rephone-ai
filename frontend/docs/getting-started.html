@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview Screen & 11-Step User Guide — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link is-active" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Screen 1 · Overview & 11-Step Beginner User Guide</span>
+      <h1>Overview Screen & 11-Step User Guide</h1>
+      <p class="doc-lead">How to start the local backend and frontend, use Overview as your command dashboard, and complete all 11 essential actions for first-time smartphone buyers.</p>
+
+      
+<h2 id="launch">1. Starting the Backend &amp; Frontend</h2>
+<p>RePhone AI keeps a strict separation between its Python ML/FastAPI engine (<code>backend/</code>) and standalone HTML+CSS+JS interface (<code>frontend/</code>).</p>
+<pre class="doc-formula"># Terminal 1 — Start FastAPI + SQLite backend (port 8000)
+cd backend &amp;&amp; .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Start static frontend web server (port 4174)
+python3 -m http.server 4174 --directory frontend</pre>
+<p>Open <code>http://localhost:4174/overview_rephone_ai/code.html</code> in your browser. Look at the live status banner beneath the top bar: an emerald/mint status bar confirms FastAPI, SQLite, and all three persisted ML pipelines are active.</p>
+
+<h2 id="overview-screen">2. Overview Screen Explained</h2>
+<ul>
+  <li><strong>What this page is for:</strong> Entry dashboard summarizing the entire workspace—live SQLite record count, held-out baseline MAE, RandomForest R&sup2;, and an interactive Quick Console.</li>
+  <li><strong>What you can do:</strong> Move the <em>Age (years)</em> slider and choose a <em>Storage (GB)</em> tier to preview baseline OLS vs. GD depreciation live, or jump directly to any of the 11 screens via the capsule header or bento cards.</li>
+  <li><strong>Chart explained (Resale Value vs. Device Age):</strong>
+    <ul>
+      <li><strong>X-Axis:</strong> Device age from <code>0y</code> to <code>5y</code>.</li>
+      <li><strong>Y-Axis:</strong> Predicted resale value in Indian Rupees (INR).</li>
+      <li><strong>Solid Coral Line (OLS) &amp; Dashed Turquoise Line (GD):</strong> Nearly overlapping linear trajectories for the chosen storage capacity.</li>
+      <li><strong>Ruby Dot:</strong> Highlighted position of your selected Quick Console age &amp; storage.</li>
+    </ul>
+  </li>
+  <li><strong>Unavailable data behavior:</strong> If FastAPI is unreachable on port 8000, the status banner reports a red network error with a <em>Retry</em> button rather than showing synthetic placeholder estimates.</li>
+</ul>
+
+<h2 id="eleven-steps">3. Complete 11-Step Beginner User Guide</h2>
+<ol>
+  <li><strong>Verify the Live Status Banner:</strong> On Overview, confirm the mint bar shows <code>3,000</code> synthetic records and both baseline and RandomForest models loaded.</li>
+  <li><strong>Open Price Simulator:</strong> Click <em>Simulator</em> in the navigation capsule to pick a real smartphone variant.</li>
+  <li><strong>Select Brand &amp; Model:</strong> Click any brand pill (e.g., Apple, Samsung, OnePlus) or type in the search bar, then choose the model from the filtered dropdown.</li>
+  <li><strong>Choose Regional Variant &amp; Storage/RAM:</strong> Pick the regional hardware variant (such as India Exynos vs. US Snapdragon) and then pick an exact valid <code>(Storage / RAM)</code> variant—both dropdowns synchronize strictly to real database combinations.</li>
+  <li><strong>Adjust Age, Condition &amp; Battery Health:</strong> Drag the <em>Device Age</em> slider, pick <em>Physical Condition</em>, and set <em>Battery Health (%)</em>, then inspect the dual SciPy OLS vs. NumPy GD cards and the separate 22-feature RandomForest card.</li>
+  <li><strong>Use Custom Phone Mode When Missing:</strong> If your phone model is absent from the 38 database models, click <strong>+ Custom Phone Mode</strong> so your custom input stays clearly labeled <em>User supplied &middot; Unverified</em>.</li>
+  <li><strong>Save Your Valuation:</strong> Click <strong>Save to DB</strong> to persist the valuation snapshot to SQLite table <code>valuation_history</code>.</li>
+  <li><strong>Audit a Listing Price:</strong> Open <a href="fair-deal.html">Fair Deal Detector</a> and enter a seller's asking price to check whether it falls below, within, or above the <code>&plusmn;7.5%</code> benchmark band.</li>
+  <li><strong>Forecast Future Value:</strong> Open <a href="depreciation.html">Depreciation Simulator</a> to project value over 1–5 future years (watching for extrapolation warnings past age 5).</li>
+  <li><strong>Inspect How the Numbers Add Up:</strong> Open <a href="explainable-ai.html">Explainable AI</a> for the exact rupee waterfall decomposition, or <a href="model-laboratory.html">Model Laboratory</a> and <a href="mathematical-playground.html">Mathematical Playground</a> to experiment with Gradient Descent math.</li>
+  <li><strong>Explore the Data &amp; External Status:</strong> Open <a href="market-intelligence.html">Dataset Intelligence</a> for 8 interactive charts and <a href="dataset-explorer.html">Dataset Explorer</a> for raw SQLite rows and external provider connectivity status.</li>
+</ol>
+
+<h2 id="mistakes">4. Common Mistakes &amp; FAQs</h2>
+<ul>
+  <li><strong>Opening HTML directly with <code>file://</code>:</strong> Root-relative URLs (<code>/shared/...</code>, <code>/docs/...</code>) fail without the HTTP server on port 4174.</li>
+  <li><strong>Forgetting why Overview uses 2 features:</strong> The Quick Console intentionally runs the fast 2-feature linear models; use Price Simulator or Advanced Studio for brand-aware 22-feature pricing.</li>
+</ul>
+<details class="doc-details">
+  <summary>Technical Deep-Dive: Overview Endpoints Called on Page Load</summary>
+  <p>Overview issues <code>GET /api/dataset/summary</code>, <code>GET /api/models/metrics</code>, <code>GET /api/database/status</code>, <code>GET /api/models/formulas</code>, and interactive <code>POST /api/depreciation</code> + <code>POST /api/predict/basic</code> calls.</p>
+</details>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/overview_rephone_ai/code.html">Open Overview Dashboard &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/index.html">&larr; Documentation Hub</a><a href="/docs/evaluator-guide.html">Evaluator Walkthrough &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#launch">1. Starting the backend & frontend</a>
+<a href="#overview-screen">2. Overview screen layout & chart guide</a>
+<a href="#eleven-steps">3. Complete 11-step user guide</a>
+<a href="#mistakes">4. Common mistakes & troubleshooting</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

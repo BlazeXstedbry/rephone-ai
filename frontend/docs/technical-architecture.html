@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Architecture & Database Design — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link is-active" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Engineering · System Blueprint</span>
+      <h1>Technical Architecture & Database Design</h1>
+      <p class="doc-lead">How RePhone AI's 11 standalone HTML screens, FastAPI routes, 14 SQLAlchemy/Alembic SQLite tables, and persisted ML artifacts fit together.</p>
+
+      
+<h2 id="diagram">1. End-to-End Architecture</h2>
+<svg viewBox="0 0 760 190" style="width:100%;height:auto;border-radius:16px;background:#171B24;padding:8px" role="img" aria-label="RePhone AI system diagram">
+  <rect x="20" y="35" width="160" height="120" rx="14" fill="#202634" stroke="#25B8B0" stroke-width="1.6"/>
+  <text x="100" y="68" text-anchor="middle" fill="#EAD5A6" font-family="Source Code Pro,monospace" font-size="11" font-weight="700">NEXUS FRONTEND</text>
+  <text x="100" y="92" text-anchor="middle" fill="#FAF7F1" font-family="DM Sans,sans-serif" font-size="11">11 HTML Screens</text>
+  <text x="100" y="110" text-anchor="middle" fill="#80DDD0" font-family="DM Sans,sans-serif" font-size="10">20 Docs + NexusCharts</text>
+  <text x="100" y="132" text-anchor="middle" fill="#9CA3AF" font-family="Source Code Pro,monospace" font-size="9">port 4174</text>
+  <path d="M180 95 H238" stroke="#25B8B0" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="238,90 248,95 238,100" fill="#25B8B0"/>
+  <rect x="250" y="35" width="190" height="120" rx="14" fill="#102F50" stroke="#80DDD0" stroke-width="1.6"/>
+  <text x="345" y="68" text-anchor="middle" fill="#80DDD0" font-family="Source Code Pro,monospace" font-size="11" font-weight="700">FASTAPI + PYDANTIC</text>
+  <text x="345" y="92" text-anchor="middle" fill="#FAF7F1" font-family="DM Sans,sans-serif" font-size="11">/api/predict/* · /api/phones/*</text>
+  <text x="345" y="110" text-anchor="middle" fill="#FAF7F1" font-family="DM Sans,sans-serif" font-size="11">/api/market/* · /api/math/*</text>
+  <text x="345" y="132" text-anchor="middle" fill="#EAD5A6" font-family="Source Code Pro,monospace" font-size="9">port 8000</text>
+  <path d="M440 70 H518" stroke="#F05D63" stroke-width="2"/>
+  <polygon points="518,65 528,70 518,75" fill="#F05D63"/>
+  <path d="M440 122 H518" stroke="#C9A45A" stroke-width="2"/>
+  <polygon points="518,117 528,122 518,127" fill="#C9A45A"/>
+  <rect x="530" y="20" width="210" height="68" rx="12" fill="#2B151D" stroke="#A91F42" stroke-width="1.5"/>
+  <text x="635" y="45" text-anchor="middle" fill="#F05D63" font-family="Source Code Pro,monospace" font-size="10.5" font-weight="700">ML ARTIFACTS (JOBLIB/JSON)</text>
+  <text x="635" y="65" text-anchor="middle" fill="#FAF7F1" font-family="DM Sans,sans-serif" font-size="11">SciPy OLS · NumPy GD · RF</text>
+  <rect x="530" y="102" width="210" height="68" rx="12" fill="#202634" stroke="#C9A45A" stroke-width="1.5"/>
+  <text x="635" y="127" text-anchor="middle" fill="#EAD5A6" font-family="Source Code Pro,monospace" font-size="10.5" font-weight="700">SQLALCHEMY + ALEMBIC</text>
+  <text x="635" y="147" text-anchor="middle" fill="#FAF7F1" font-family="DM Sans,sans-serif" font-size="11">rephone.db (14 tables)</text>
+</svg>
+
+<h2 id="tables">2. Database Tables (Alembic Head <code>f3a1c8e24b90</code>)</h2>
+<ul>
+  <li><strong>Core Data &amp; Catalogue:</strong> <code>dataset_sources</code>, <code>dataset_imports</code>, <code>dataset_records</code> (3,000 rows), <code>phone_catalog</code> (681 rows), <code>phone_variants</code> (681 rows).</li>
+  <li><strong>Device Intelligence &amp; Providers:</strong> <code>data_sources</code>, <code>specification_enrichment_logs</code> (2,724 events), <code>data_conflicts</code> (662 logged), <code>marketplace_listings</code> (isolated from training targets).</li>
+  <li><strong>ML Lifecycle &amp; Valuations:</strong> <code>training_runs</code>, <code>model_versions</code>, <code>valuation_history</code>, <code>user_feedback</code>.</li>
+</ul>
+
+<h2 id="routes">3. Key API Endpoints</h2>
+<p><code>GET /api/health</code>, <code>GET /api/database/status</code>, <code>GET /api/phones/brands</code>, <code>GET /api/phones/search</code>, <code>GET /api/phones/{id}/variants</code>, <code>GET /api/phones/{id}/specifications</code>, <code>GET /api/phones/data-coverage</code>, <code>POST /api/phones/enrich</code>, <code>GET /api/marketplace/listings</code>, <code>POST /api/predict/basic</code>, <code>POST /api/predict/advanced</code>, <code>POST /api/fair-deal</code>, <code>POST /api/depreciation</code>, <code>GET /api/market/insights</code>, <code>GET /api/dataset/rows</code>, <code>GET /api/models/metrics</code>, <code>GET /api/models/formulas</code>, <code>GET /api/models/diagnostics</code>, <code>POST /api/math/experiment</code>, and <code>POST /api/retrain</code>.</p>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/model_laboratory_rephone_ai/code.html">Inspect Live Diagnostics &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/provider-settings.html">&larr; External Provider Settings</a><a href="/docs/faq.html">FAQ & Troubleshooting &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#diagram">1. System flow architecture</a>
+<a href="#tables">2. All SQLite tables & migrations</a>
+<a href="#routes">3. Complete FastAPI endpoint map</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

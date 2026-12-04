@@ -1,0 +1,36 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at_utc": "2026-12-04T02:40:06.096932+00:00",
+  "dataset_source": {
+    "adapter_id": "primary_inr_synthetic_3000",
+    "source_name": "KumarXAI Used Smartphone Price 3000 (Hugging Face)",
+    "source_url": "https://huggingface.co/datasets/KumarXAI/used-smartphone-price-3000/resolve/main/used_smartphone_price_dataset_3000.csv",
+    "license_name": "Apache-2.0 (as stated on Hugging Face dataset card)",
+    "currency": "INR",
+    "target_column": "estimated_resale_price_inr",
+    "target_semantics": "Synthetic educational estimated resale price in Indian Rupees (not verified completed sales).",
+    "is_synthetic": true,
+    "compatible_with_inr_training": true,
+    "feature_mapping": {
+      "age_years": "age_years",
+      "storage_gb": "storage_gb",
+      "estimated_resale_price_inr": "estimated_resale_price_inr"
+    },
+    "missing_data_policy": "Preserve literal 'None' in scratches/repair_history; reject rows missing core baseline columns.",
+    "transformation_history": [
+      "Downloaded raw CSV from https://huggingface.co/datasets/KumarXAI/used-smartphone-price-3000",
+      "Loaded with keep_default_na=False and explicit NA markers so 'None' categories remain intact."
+    ]
+  },
+  "dataset_source_id": 1,
+  "dataset_sha256": "7da694425e09423335eb6b0649caefac32ee0717d3fa2551c25f40de50fa8d08",
+  "training_config": {
+    "random_seed": 42,
+    "test_size": 0.2,
+    "gd_learning_rate": 0.05,
+    "gd_max_iterations": 5000,
+    "rf_n_estimators": 200,
+    "rf_min_samples_leaf": 2
+  },
+  "rows_valid": 3000
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RePhone AI — NEXUS | Model Retraining</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/shared/js/nexus-tailwind.js"></script>
+  <link rel="stylesheet" href="/shared/css/design-tokens.css" />
+  <link rel="stylesheet" href="/shared/css/nexus.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-effects.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-editorial.css" />
+</head>
+<body data-nx-art="editorial" data-nx-theme="retraining" class="nx-universe antialiased selection:bg-mint-surface selection:text-on-mint-surface">
+
+<div class="nx-aurora-layer" aria-hidden="true"></div>
+<div class="nx-grain" aria-hidden="true"></div>
+<div class="nx-cursor-light" aria-hidden="true"></div>
+<canvas id="nx-currency-canvas" aria-hidden="true"></canvas>
+<canvas id="nx-particle-canvas" aria-hidden="true"></canvas>
+
+<header class="sticky top-4 z-40 w-full px-4 sm:px-6 xl:px-10">
+  <div class="mx-auto max-w-[1680px]">
+    <nav aria-label="Primary" class="nx-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="/overview_rephone_ai/code.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-deep-ink flex items-center justify-center shadow-md">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#EAD5A6" stroke-width="1.8"></rect>
+            <path d="M9.5 14.5L11.5 12L13 13.5L15.5 9.5" stroke="#80DDD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15.5" cy="9.5" r="1.4" fill="#F05D63"></circle>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-sm tracking-tight text-deep-ink">RePhone AI</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald">NEXUS</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/overview_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Explore</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/docs/index.html" class="nx-play-btn" aria-label="Want to play? Open Documentation and Guides">
+          <span class="nx-play-btn__label"><span class="nx-play-btn__dot" aria-hidden="true"></span><span>Want to play?</span></span>
+          <span class="nx-play-btn__orb" aria-hidden="true">
+            <svg class="nx-play-btn__arrow" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <div class="relative">
+          <button id="moreToolsBtn" type="button" onclick="document.getElementById('moreToolsMenu').classList.toggle('hidden')" class="nx-skeuo-btn px-3.5 py-1.5 rounded-full text-label-lg text-deep-ink inline-flex items-center gap-1.5">
+            <span class="hidden sm:inline">More tools</span>
+            <span class="material-symbols-outlined text-base">expand_more</span>
+          </button>
+          <div id="moreToolsMenu" class="hidden absolute right-0 mt-2 w-64 rounded-md nx-glass p-2 z-50">
+            <p class="px-3 py-1 text-label-sm uppercase text-on-surface-variant">NEXUS Modules</p>
+            <a href="/explainable_ai_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Explainable AI</span><span class="text-xs text-emerald font-mono">Additive</span></a>
+            <a href="/depreciation_simulator_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Depreciation</span><span class="text-xs text-burnt-orange font-mono">5-Yr</span></a>
+            <a href="/fair_deal_detector_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Fair Deal Detector</span><span class="text-xs text-ruby font-mono">Verdict</span></a>
+            <a href="/advanced_valuation_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Advanced Studio</span><span class="text-xs text-emerald font-mono">RF 22-Feat</span></a>
+            <a href="/model_retraining_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm bg-deep-ink text-warm-white"><span>Model Retraining</span><span class="text-xs text-mint font-mono">Pipeline</span></a>
+            <a href="/mathematical_playground_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Math Playground</span><span class="text-xs text-burnt-orange font-mono">OLS/GD</span></a>
+            <a href="/docs/index.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-emerald font-semibold hover:bg-surface-muted border-t border-border mt-1 pt-2"><span>Documentation Hub</span><span class="text-xs text-mint font-mono">20 Guides</span></a>
+          </div>
+        </div>
+        <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileDrawer').classList.toggle('hidden')" aria-label="Open navigation" class="md:hidden w-9 h-9 rounded-full bg-surface-muted text-deep-ink flex items-center justify-center"><span class="material-symbols-outlined text-lg">menu</span></button>
+      </div>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden mt-2 rounded-md nx-glass p-3 space-y-1">
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="/overview_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explore</a>
+        <a href="/explainable_ai_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explainable AI</a>
+        <a href="/depreciation_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Depreciation</a>
+        <a href="/fair_deal_detector_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Fair Deal</a>
+        <a href="/advanced_valuation_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Advanced</a>
+        <a href="/model_retraining_rephone_ai/code.html" class="px-3 py-2 rounded-sm bg-deep-ink text-warm-white text-label-lg">Retraining</a>
+        <a href="/mathematical_playground_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Math Playground</a>
+        <a href="/docs/index.html" class="px-3 py-2 rounded-sm bg-mint-surface text-on-mint-surface font-semibold text-label-lg">Guides &amp; Docs →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="nx-stage-shell pt-6 pb-20">
+  <div class="nx-trizone">
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="11" class="nx-gallery-shot -ml-6">
+          <svg viewBox="0 0 220 330" fill="none">
+            <defs>
+              <linearGradient id="rtTok" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C9A45A"/><stop offset="100%" stop-color="#A91F42"/>
+              </linearGradient>
+            </defs>
+            <circle cx="72" cy="64" r="26" fill="url(#rtTok)"/>
+            <circle cx="72" cy="64" r="10" fill="#171B24"/>
+            <circle cx="146" cy="122" r="30" stroke="#80DDD0" stroke-width="1.8"/>
+            <circle cx="146" cy="122" r="12" fill="#80DDD0"/>
+            <circle cx="86" cy="190" r="22" fill="#171B24" stroke="#A91F42" stroke-width="1.8"/>
+            <circle cx="158" cy="252" r="34" stroke="#F09AB4" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <path d="M94 80 L126 104" stroke="#C9A45A" stroke-width="1.2"/>
+            <path d="M140 150 L104 174" stroke="#A91F42" stroke-width="1.2"/>
+            <path d="M94 208 L136 232" stroke="#F09AB4" stroke-width="1.2"/>
+            <text x="42" y="300" fill="#4A4E58" font-family="Source Code Pro, monospace" font-size="9">v2.5 · candidate</text>
+          </svg>
+        </div>
+        <div data-nx-parallax="-7" class="nx-paper rounded-[18px] p-3.5 -ml-2 max-w-[182px]">
+          <p class="nx-gallery-label text-emerald">Promotion gate</p>
+          <p class="font-display font-bold text-sm text-deep-ink mt-1">MAE ≤ ₹2,200</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0 space-y-5">
+      <div class="nx-page-head">
+        <div>
+          <span class="nx-kicker text-emerald">Safe Candidate Retraining · Atomic Artifact Promotion</span>
+          <h1 class="font-display text-display-lg text-deep-ink mt-1.5">Model Retraining</h1>
+          <p class="text-body-md text-on-surface-variant mt-1 max-w-xl">Validate a candidate CSV, train isolated SciPy OLS + NumPy GD candidate models, inspect metrics, and promote only when ready.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="/docs/model-retraining.html" class="nx-doc-link">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span>
+            <span>CSV schema &amp; safety gate</span>
+          </a>
+          <span id="pipeStatus" class="nx-status nx-status--warn">candidate idle</span>
+          <button id="runBtn" type="button" onclick="runPipeline()" data-nx-magnetic class="nx-btn nx-btn-primary">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">play_arrow</span> Train candidate
+          </button>
+        </div>
+      </div>
+
+      <section class="nx-glass-dark rounded-[4px] p-5 sm:p-7">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="nx-gallery-label text-champagne">Training graph</span>
+            <h2 class="font-display font-bold text-headline-lg text-warm-white mt-1">8-stage pipeline</h2>
+          </div>
+          <p id="pipeProgressText" class="font-mono text-[11px] text-mint" aria-live="polite">0% · awaiting run</p>
+        </div>
+
+        <div class="mt-4 h-2 rounded-full bg-white/10 overflow-hidden">
+          <div id="pipeProgress" class="h-full rounded-full bg-gradient-to-r from-emerald via-jade to-mint transition-all duration-300" style="width:0%"></div>
+        </div>
+
+        <div id="stageGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">01</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">CSV ingest</p><p class="nx-stage__sub">upload file</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">02</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">Schema check</p><p class="nx-stage__sub">required cols</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">03</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">Validation clean</p><p class="nx-stage__sub">INR scale guard</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">04</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">OLS fit</p><p class="nx-stage__sub">SciPy SVD</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">05</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">GD train</p><p class="nx-stage__sub">NumPy iters</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">06</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">RF train</p><p class="nx-stage__sub">22 features</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">07</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">Evaluate</p><p class="nx-stage__sub">holdout 20%</p>
+          </div>
+          <div class="nx-stage stage-card" data-state="pending">
+            <div class="flex items-center justify-between"><span class="nx-stage__no">08</span><span class="material-symbols-outlined nx-stage__icon" aria-hidden="true">radio_button_unchecked</span></div>
+            <p class="nx-stage__name">Stage / Promote</p><p class="nx-stage__sub">atomic replace</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <section class="lg:col-span-7 nx-glass-dark rounded-[4px] p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-[14px] text-warm-white">Run log</h2>
+            <span class="font-mono text-[10px] text-on-ink-muted">local time · elapsed</span>
+          </div>
+          <div id="pipeLog" class="mt-3 space-y-1.5 font-mono text-[10.5px] text-on-ink-muted max-h-[190px] overflow-auto nx-scroll" aria-live="polite">
+            <p class="text-on-ink-muted/60">Awaiting run. Press “Run pipeline” to execute all eight stages.</p>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 nx-paper rounded-[4px] p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-[14px] text-deep-ink">Model registry</h2>
+            <span class="nx-chip">OLS · GD · RF</span>
+          </div>
+          <div class="mt-3 space-y-3">
+            <div class="rounded-[16px] border border-border bg-white/60 p-3 flex items-center justify-between gap-2">
+              <div>
+                <p id="rtProdVer" class="font-mono text-[11px] text-deep-ink">v1.0.0</p>
+                <p id="rtProdSub" class="text-[10.5px] text-on-surface-variant">active production · loading metrics…</p>
+              </div>
+              <span class="nx-status nx-status--ok">live</span>
+            </div>
+            <div class="rounded-[16px] border border-border bg-white/60 p-3 flex items-center justify-between gap-2">
+              <div>
+                <p id="rtCandVer" class="font-mono text-[11px] text-deep-ink">candidate</p>
+                <p id="regV25Note" class="text-[10.5px] text-on-surface-variant">upload CSV to train isolated candidate</p>
+              </div>
+              <span id="regV25" class="nx-status nx-status--warn">idle</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-border grid grid-cols-3 gap-2 text-center">
+            <div><p id="rtProdR2" class="font-display font-bold text-[15px] text-deep-ink tabular-nums">—</p><p class="text-[9.5px] font-mono text-on-surface-variant">OLS R²</p></div>
+            <div><p id="rtProdMae" class="font-display font-bold text-[15px] text-deep-ink tabular-nums">—</p><p class="text-[9.5px] font-mono text-on-surface-variant">OLS MAE</p></div>
+            <div><p id="rtProdRows" class="font-display font-bold text-[15px] text-deep-ink tabular-nums">3,000</p><p class="text-[9.5px] font-mono text-on-surface-variant">DB rows</p></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="-11" class="nx-gallery-shot -mr-4">
+          <svg viewBox="0 0 210 300" fill="none">
+            <path d="M0 120 H36" stroke="#80DDD0" stroke-width="1.4"/>
+            <circle cx="0" cy="120" r="3.6" fill="#80DDD0"/>
+            <rect x="52" y="62" width="60" height="60" rx="16" stroke="#25B8B0" stroke-width="1.5"/>
+            <rect x="84" y="114" width="60" height="60" rx="16" stroke="#C9A45A" stroke-width="1.5"/>
+            <rect x="52" y="166" width="60" height="60" rx="16" stroke="#E05FA8" stroke-width="1.4"/>
+            <path d="M112 92 H134 V144 H144" stroke="#EAD5A6" stroke-width="1.2"/>
+            <circle cx="112" cy="196" r="4" fill="#E05FA8"/>
+            <text x="130" y="70" fill="#EAD5A6" font-family="Source Code Pro, monospace" font-size="9">fit</text>
+            <text x="150" y="148" fill="#EAD5A6" font-family="Source Code Pro, monospace" font-size="9">eval</text>
+          </svg>
+        </div>
+        <div data-nx-parallax="7" class="nx-holo rounded-[18px] p-3.5 text-warm-white">
+          <p class="nx-gallery-label text-mint">Gate</p>
+          <p class="font-display font-bold text-sm mt-1">MAE ≤ ₹2,200</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="pipeToast" class="nx-toast" role="status" aria-live="polite">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span>v2.5 promoted · MAE ₹2,140 · gate passed</span>
+  </div>
+</main>
+
+<script src="/shared/js/nav.js"></script>
+<script src="/shared/js/api.js"></script>
+<script src="/shared/js/nexus-charts.js"></script>
+<script src="/shared/js/nexus-backend.js"></script>
+<script src="/shared/js/currency-rain.js"></script>
+<script src="/shared/js/particle-engine.js"></script>
+<script src="/shared/js/pointer-effects.js"></script>
+<script src="/shared/js/device-environment.js"></script>
+
+</body>
+</html>

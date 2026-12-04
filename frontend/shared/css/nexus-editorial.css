@@ -1,0 +1,441 @@
+/* ==========================================================================
+   REPHONE AI — NEXUS SEAMLESS EDITORIAL COMPOSITION
+   Scoped exclusively to `body[data-nx-art="editorial"]` (10 permitted pages).
+   Replaces floating flashcards with connected full-width bands, hairline seams,
+   and integrated workspaces. Protected pages (Model Laboratory & /docs/) DO NOT load this sheet.
+   ========================================================================== */
+
+body[data-nx-art="editorial"] {
+  --nx-ease-editorial: cubic-bezier(0.25, 1, 0.5, 1); /* ease-out-quart */
+  --nx-t-micro: 170ms;
+  --nx-t-hover: 220ms;
+  --nx-t-panel: 300ms;
+
+  /* Default Editorial Accent Palette */
+  --nx-page-accent: #164F9B;
+  --nx-page-accent-2: #25B8B0;
+  --nx-page-accent-soft: rgba(22, 79, 155, 0.08);
+  --nx-page-accent-border: rgba(22, 79, 155, 0.22);
+
+  background-color: #FAF7F1;
+  color: #171B24;
+  caret-color: var(--nx-page-accent);
+  overflow-x: clip;
+}
+
+/* ---- Per-page Single Dominant Colour Family + Secondary Contrast ---- */
+body[data-nx-art="editorial"][data-nx-theme="overview"] {
+  --nx-page-accent: #A91F42;
+  --nx-page-accent-2: #164F9B;
+  --nx-page-accent-soft: rgba(169, 31, 66, 0.07);
+  --nx-page-accent-border: rgba(234, 213, 166, 0.28);
+}
+body[data-nx-art="editorial"][data-nx-theme="simulator"] {
+  --nx-page-accent: #A91F42;
+  --nx-page-accent-2: #25B8B0;
+  --nx-page-accent-soft: rgba(169, 31, 66, 0.08);
+  --nx-page-accent-border: rgba(234, 213, 166, 0.45);
+}
+body[data-nx-art="editorial"][data-nx-theme="advanced"] {
+  --nx-page-accent: #164F9B;
+  --nx-page-accent-2: #25B8B0;
+  --nx-page-accent-soft: rgba(22, 79, 155, 0.08);
+  --nx-page-accent-border: rgba(221, 225, 228, 0.65);
+}
+body[data-nx-art="editorial"][data-nx-theme="fairdeal"] {
+  --nx-page-accent: #0D8563;
+  --nx-page-accent-2: #C9A45A;
+  --nx-page-accent-soft: rgba(13, 133, 99, 0.08);
+  --nx-page-accent-border: rgba(201, 164, 90, 0.35);
+}
+body[data-nx-art="editorial"][data-nx-theme="depreciation"] {
+  --nx-page-accent: #102F50;
+  --nx-page-accent-2: #F05D63;
+  --nx-page-accent-soft: rgba(16, 47, 80, 0.08);
+  --nx-page-accent-border: rgba(240, 93, 99, 0.30);
+}
+body[data-nx-art="editorial"][data-nx-theme="market"] {
+  --nx-page-accent: #25B8B0;
+  --nx-page-accent-2: #0D8563;
+  --nx-page-accent-soft: rgba(37, 184, 176, 0.08);
+  --nx-page-accent-border: rgba(13, 133, 99, 0.25);
+}
+body[data-nx-art="editorial"][data-nx-theme="explainable"] {
+  --nx-page-accent: #A91F42;
+  --nx-page-accent-2: #0D8563;
+  --nx-page-accent-soft: rgba(169, 31, 66, 0.08);
+  --nx-page-accent-border: rgba(234, 213, 166, 0.42);
+}
+body[data-nx-art="editorial"][data-nx-theme="dataset"] {
+  --nx-page-accent: #126D68;
+  --nx-page-accent-2: #25B8B0;
+  --nx-page-accent-soft: rgba(18, 109, 104, 0.08);
+  --nx-page-accent-border: rgba(221, 225, 228, 0.72);
+}
+body[data-nx-art="editorial"][data-nx-theme="retraining"] {
+  --nx-page-accent: #0D8563;
+  --nx-page-accent-2: #C9A45A;
+  --nx-page-accent-soft: rgba(13, 133, 99, 0.08);
+  --nx-page-accent-border: rgba(201, 164, 90, 0.35);
+}
+body[data-nx-art="editorial"][data-nx-theme="math"] {
+  --nx-page-accent: #164F9B;
+  --nx-page-accent-2: #A91F42;
+  --nx-page-accent-soft: rgba(22, 79, 155, 0.08);
+  --nx-page-accent-border: rgba(23, 27, 36, 0.14);
+}
+
+/* ---- Browser Surfaces ---- */
+body[data-nx-art="editorial"] ::selection {
+  background: rgba(37, 184, 176, 0.22);
+  color: #102F50;
+}
+
+body[data-nx-art="editorial"] a:focus-visible,
+body[data-nx-art="editorial"] button:focus-visible,
+body[data-nx-art="editorial"] input:focus-visible,
+body[data-nx-art="editorial"] select:focus-visible {
+  outline: 2px solid var(--nx-page-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SEAMLESS FULL-WIDTH TOP HEADER & FLUSH API TICKER (Zero Floating Pills)
+   ========================================================================== */
+
+body[data-nx-art="editorial"] header {
+  position: sticky;
+  top: 0 !important;
+  padding: 0 !important;
+  background: rgba(250, 247, 241, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid #E2DACB;
+}
+
+body[data-nx-art="editorial"] header > div {
+  max-width: 1440px;
+}
+
+body[data-nx-art="editorial"] header nav {
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  padding: 0.72rem 1.5rem !important;
+}
+
+body[data-nx-art="editorial"] #nx-api-banner {
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  padding: 0.5rem 1.5rem !important;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   REMOVE FLOATING SIDE FLASHCARDS & EXPAND CENTRAL WORKSPACE
+   ========================================================================== */
+
+body[data-nx-art="editorial"] .nx-side-gallery,
+body[data-nx-art="editorial"] .nx-rail,
+body[data-nx-art="editorial"] .nx-cursor-light,
+body[data-nx-art="editorial"] .nx-grain {
+  display: none !important;
+}
+
+body[data-nx-art="editorial"] .nx-aurora-layer {
+  background: radial-gradient(65% 42% at 10% 0%, rgba(234, 213, 166, 0.14) 0%, transparent 72%);
+}
+
+body[data-nx-art="editorial"] .nx-aurora-layer::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+body[data-nx-art="editorial"] #nx-currency-canvas,
+body[data-nx-art="editorial"] #nx-particle-canvas {
+  opacity: 0.45;
+}
+
+body[data-nx-art="editorial"] .nx-liquid,
+body[data-nx-art="editorial"] .nx-iridescent,
+body[data-nx-art="editorial"] .nx-float,
+body[data-nx-art="editorial"] .animate-pulse {
+  animation: none !important;
+}
+
+body[data-nx-art="editorial"] .nx-stage-shell {
+  max-width: 1440px;
+  padding-inline: 1.5rem;
+}
+
+body[data-nx-art="editorial"] .nx-stage-shell.nx-ed-fullbleed {
+  max-width: none !important;
+  padding-inline: 0 !important;
+  padding-top: 0 !important;
+}
+
+body[data-nx-art="editorial"] .nx-trizone,
+body[data-nx-art="editorial"] .nx-trizone-wide {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 0 !important;
+}
+
+/* ==========================================================================
+   CONTINUOUS ARCHITECTURAL BANDS & CONNECTED HAIRLINE SURFACES
+   ========================================================================== */
+
+.nx-band-ink {
+  background: linear-gradient(155deg, #171B24 0%, #121C2D 65%, #102F50 100%);
+  color: #FAF7F1;
+  border-bottom: 1px solid rgba(234, 213, 166, 0.16);
+}
+
+.nx-band-ivory {
+  background-color: #FAF7F1;
+  border-bottom: 1px solid #E2DACB;
+}
+
+.nx-band-alabaster {
+  background-color: #F3EDE2;
+  border-bottom: 1px solid #E2DACB;
+}
+
+.nx-band-white {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E2DACB;
+}
+
+.nx-band-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.nx-index-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 1.5rem;
+  transition: background-color var(--nx-t-hover) var(--nx-ease-editorial);
+}
+
+.nx-index-row:hover {
+  background-color: rgba(243, 237, 226, 0.55);
+}
+
+/* ==========================================================================
+   FLATTEN FLASHCARDS & ELIMINATE NESTED CARDS ACROSS ALL EDITORIAL PAGES
+   ========================================================================== */
+
+body[data-nx-art="editorial"] .nx-paper,
+body[data-nx-art="editorial"] .nx-glass,
+body[data-nx-art="editorial"] .nx-skeuo-panel,
+body[data-nx-art="editorial"] .nx-neumorph,
+body[data-nx-art="editorial"] .nx-clay {
+  background: #FFFFFF;
+  background-image: none;
+  border-radius: 4px !important;
+  border: 1px solid #E2DACB !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body[data-nx-art="editorial"] .nx-glass-dark {
+  background: linear-gradient(155deg, #171B24 0%, #131B2A 65%, #102F50 100%);
+  border-radius: 4px !important;
+  border: 1px solid rgba(234, 213, 166, 0.16) !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Eliminate nested rounded cards inside range fields */
+body[data-nx-art="editorial"] .nx-range-field,
+body[data-nx-art="editorial"] .nx-neumorph-inset {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid #E2DACB !important;
+  border-radius: 0 !important;
+  padding: 0.4rem 0 0.85rem !important;
+}
+
+body[data-nx-art="editorial"] .nx-chrome {
+  background: linear-gradient(145deg, #FAF7F1 0%, #F3EDE2 100%);
+  border: 1px solid #E2DACB !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+body[data-nx-art="editorial"] .nx-stat {
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid #E2DACB !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 0.25rem 1rem !important;
+}
+
+body[data-nx-art="editorial"] .nx-brutal-tag {
+  border: 1px solid var(--nx-page-accent-border);
+  box-shadow: none;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  background: var(--nx-page-accent-soft);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY, DEVICE & INTERACTION CRAFT
+   ========================================================================== */
+
+body[data-nx-art="editorial"] h1,
+body[data-nx-art="editorial"] h2,
+body[data-nx-art="editorial"] h3 {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+body[data-nx-art="editorial"] p {
+  line-height: 1.62;
+}
+
+body[data-nx-art="editorial"] .nx-device-frame {
+  border-radius: 36px;
+  padding: 7px;
+  background: linear-gradient(145deg, #EAE6DE 0%, #C8CED7 24%, #FFFFFF 44%, #959EAA 72%, #D4BC8B 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(16, 20, 28, 0.25),
+    0 24px 48px -20px rgba(7, 10, 16, 0.65);
+}
+
+body[data-nx-art="editorial"] .nx-phone-3d {
+  transform: perspective(1400px) rotateY(-6deg) rotateX(2deg);
+  transition: transform 340ms var(--nx-ease-editorial);
+}
+
+body[data-nx-art="editorial"] .nx-phone-3d:hover {
+  transform: perspective(1400px) rotateY(-2deg) rotateX(1deg) translateY(-3px);
+}
+
+body[data-nx-art="editorial"] .nx-polymorph {
+  transition: background-color var(--nx-t-hover) var(--nx-ease-editorial), border-color var(--nx-t-hover) var(--nx-ease-editorial);
+}
+
+body[data-nx-art="editorial"] .nx-polymorph:hover {
+  transform: none;
+  border-color: var(--nx-page-accent-border);
+  box-shadow: none;
+}
+
+body[data-nx-art="editorial"] .nx-btn {
+  border-radius: 999px;
+  transition:
+    transform var(--nx-t-micro) var(--nx-ease-editorial),
+    box-shadow var(--nx-t-hover) var(--nx-ease-editorial),
+    background-color var(--nx-t-micro) ease;
+}
+
+body[data-nx-art="editorial"] .nx-btn:hover {
+  transform: translateY(-1px);
+}
+
+body[data-nx-art="editorial"] .nx-btn-primary {
+  background: linear-gradient(165deg, #164F9B 0%, #102F50 100%);
+  box-shadow: 0 6px 16px -8px rgba(16, 47, 80, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Telemetry strip */
+.nx-ed-telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(250, 247, 241, 0.14);
+  padding-top: 1.15rem;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .nx-ed-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+.nx-ed-telemetry__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(234, 213, 166, 0.85);
+}
+
+.nx-ed-telemetry__val {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: #FAF7F1;
+  margin-top: 0.2rem;
+}
+
+body[data-nx-art="editorial"] table th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Ensure legible >=4.5:1 status pills on dark surfaces */
+body[data-nx-art="editorial"] .nx-glass-dark .nx-status--warn {
+  background: rgba(234, 213, 166, 0.16);
+  color: #EAD5A6;
+  border-color: rgba(234, 213, 166, 0.40);
+}
+body[data-nx-art="editorial"] .nx-glass-dark .nx-status--ok {
+  background: rgba(128, 221, 208, 0.16);
+  color: #80DDD0;
+  border-color: rgba(128, 221, 208, 0.35);
+}
+
+@media (max-width: 767px) {
+  body[data-nx-art="editorial"] header nav {
+    padding: 0.55rem 0.85rem !important;
+    gap: 0.4rem;
+  }
+  body[data-nx-art="editorial"] .nx-band-inner,
+  body[data-nx-art="editorial"] .nx-stage-shell {
+    padding-inline: 1rem;
+  }
+  body[data-nx-art="editorial"] .nx-stage-shell.nx-ed-fullbleed {
+    padding-inline: 0 !important;
+  }
+  body[data-nx-art="editorial"] #moreToolsBtn {
+    display: none;
+  }
+  body[data-nx-art="editorial"] .nx-play-btn__label {
+    padding: 0.28rem 0.56rem;
+    font-size: 11px;
+  }
+  body[data-nx-art="editorial"] .nx-play-btn__orb {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-nx-art="editorial"] .nx-phone-3d,
+  body[data-nx-art="editorial"] .nx-polymorph,
+  body[data-nx-art="editorial"] .nx-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

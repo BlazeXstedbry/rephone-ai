@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Laboratory: SciPy OLS vs. NumPy Gradient Descent — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link is-active" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Screen 3 · Solver Verification Studio</span>
+      <h1>Model Laboratory: SciPy OLS vs. NumPy Gradient Descent</h1>
+      <p class="doc-lead">Inspect closed-form Singular Value Decomposition against from-scratch NumPy Gradient Descent, run a live learning-rate overlay, and read all four diagnostic charts.</p>
+
+      
+<h2 id="solvers">1. Two Independent Mathematical Solvers</h2>
+<ul>
+  <li><strong>SciPy OLS (<code>scipy_ols.py</code>):</strong> Exact linear-algebra least squares solved in one pass via <code>scipy.linalg.lstsq</code> (SVD). Completes in <code>&lt; 1 ms</code> with condition number <code>1.0015</code>.</li>
+  <li><strong>NumPy Gradient Descent (<code>gradient_descent.py</code>):</strong> Iterative optimizer written manually in NumPy minimizing standardized half-MSE over <code>226</code> iterations at <code>&alpha; = 0.05</code> until <code>|J_t &minus; J_{t&minus;1}| &lt; 10^{-12}</code>.</li>
+</ul>
+
+<h2 id="charts-explained">2. Every Chart in Model Laboratory Explained</h2>
+<div class="doc-table-wrap">
+  <table class="doc-table">
+    <thead><tr><th>Chart</th><th>Axes &amp; Colours</th><th>What to Look For</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>GD Loss Convergence</strong></td>
+        <td><strong>X:</strong> Iteration index. <strong>Y:</strong> Half-MSE cost <code>J(&theta;)</code>.<br><span class="doc-swatch" style="background:#25B8B0"></span> Turquoise = Production GD (<code>&alpha;=0.05</code>), <span class="doc-swatch" style="background:#80DDD0"></span> Aqua = Eval GD, <span class="doc-swatch" style="background:#F05D63"></span> Coral = Live Experiment.</td>
+        <td>Smooth monotonic decay from ~0.500 to <code>0.3923</code> proving stable optimization.</td>
+      </tr>
+      <tr>
+        <td><strong>Coefficient Equivalence</strong></td>
+        <td><strong>X:</strong> Parameters <code>b₀</code>, <code>|b₁|</code>, <code>|b₂|&times;1000</code>. <strong>Y:</strong> Rupee magnitude.<br><span class="doc-swatch" style="background:#A91F42"></span> Ruby/Coral = OLS, <span class="doc-swatch" style="background:#25B8B0"></span> Turquoise/Teal = GD.</td>
+        <td>Paired bars of equal height confirm both solvers converged to the identical hyperplane.</td>
+      </tr>
+      <tr>
+        <td><strong>Prediction Parity Scatter</strong></td>
+        <td><strong>X:</strong> SciPy OLS prediction (INR). <strong>Y:</strong> NumPy GD prediction (INR).<br><span class="doc-swatch" style="background:#EAD5A6"></span> Champagne dashed line = <code>y = x</code>, <span class="doc-swatch" style="background:#25B8B0"></span> Turquoise dots = 150 test rows.</td>
+        <td>Every point sits tightly along the <code>y = x</code> diagonal (mean <code>|&Delta;| = &#8377;0.0421</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Held-Out Residual Statistics</strong></td>
+        <td><strong>X:</strong> P10, Median P50, P90, MAE, RMSE. <strong>Y:</strong> Error in INR.<br><span class="doc-swatch" style="background:#F05D63"></span> Coral/Ruby = OLS, <span class="doc-swatch" style="background:#25B8B0"></span> Turquoise/Teal = GD.</td>
+        <td>Identical empirical quantile error distribution across both solvers on the unseen 600 rows.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="experiment">3. Live Experiment Overlay &amp; Common Mistakes</h2>
+<p>Dragging the Laboratory learning rate slider posts to <code>POST /api/math/experiment</code> without touching production artifacts. If you push <code>&alpha; &gt; 2.0</code>, Gradient Descent diverges cleanly with an explicit warning and omits the exploded overlay rather than crashing the plot.</p>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/model_laboratory_rephone_ai/code.html">Open Model Laboratory &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/depreciation.html">&larr; Depreciation Simulator</a><a href="/docs/explainable-ai.html">Explainable AI &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#solvers">1. SciPy OLS vs. NumPy Gradient Descent</a>
+<a href="#charts-explained">2. All 4 charts explained (Axes, Colours, Meaning)</a>
+<a href="#experiment">3. Live overlay & troubleshooting</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

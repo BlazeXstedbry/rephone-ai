@@ -1,0 +1,609 @@
+/* ==========================================================================
+   REPHONE AI — NEXUS LUXURY
+   Layout, materials and spatial architecture.
+   Pairs with design-tokens.css (tokens) and nexus-effects.css (controls/charts).
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.nx-universe {
+  background-color: var(--nx-warm-white);
+  color: var(--nx-text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: clip;
+  position: relative;
+  min-height: 100vh;
+}
+
+body.nx-universe-dark {
+  background-color: var(--nx-deep-ink);
+  color: var(--nx-text-inverse);
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+::selection {
+  background: var(--nx-mint);
+  color: #054734;
+}
+
+/* ==========================================================================
+   LAYER 2 — Atmosphere + cursor light
+   ========================================================================== */
+
+.nx-aurora-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(46% 38% at 4% 10%, rgba(169, 31, 66, 0.11) 0%, transparent 72%),
+    radial-gradient(44% 38% at 96% 14%, rgba(22, 79, 155, 0.12) 0%, transparent 72%),
+    radial-gradient(46% 40% at 88% 88%, rgba(201, 164, 90, 0.15) 0%, transparent 74%),
+    radial-gradient(40% 36% at 10% 86%, rgba(37, 184, 176, 0.12) 0%, transparent 72%);
+}
+
+/* A slow, wide colour sweep so the atmosphere is never flat */
+.nx-aurora-layer::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background:
+    conic-gradient(from 120deg at 30% 30%, rgba(37, 184, 176, 0.055), transparent 35%),
+    conic-gradient(from 300deg at 70% 70%, rgba(169, 31, 66, 0.045), transparent 30%);
+  animation: nxAuroraDrift 42s linear infinite;
+}
+
+@keyframes nxAuroraDrift {
+  to { transform: rotate(1turn); }
+}
+
+body.nx-universe-dark .nx-aurora-layer {
+  background:
+    radial-gradient(48% 40% at 8% 12%, rgba(22, 79, 155, 0.28) 0%, transparent 72%),
+    radial-gradient(44% 38% at 94% 18%, rgba(169, 31, 66, 0.24) 0%, transparent 74%),
+    radial-gradient(40% 38% at 80% 86%, rgba(201, 164, 90, 0.14) 0%, transparent 72%),
+    radial-gradient(38% 34% at 10% 84%, rgba(37, 184, 176, 0.18) 0%, transparent 72%);
+}
+
+.nx-cursor-light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(520px circle at var(--nx-mx) var(--nx-my), rgba(234, 213, 166, 0.16), rgba(37, 184, 176, 0.05) 45%, transparent 70%);
+  transition: opacity 0.4s ease;
+}
+
+body.nx-universe-dark .nx-cursor-light {
+  background: radial-gradient(560px circle at var(--nx-mx) var(--nx-my), rgba(37, 184, 176, 0.14), rgba(240, 93, 99, 0.06) 45%, transparent 72%);
+}
+
+/* ==========================================================================
+   LAYERS 3 & 5 — canvas fields
+   ========================================================================== */
+
+#nx-currency-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#nx-particle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+}
+
+body.nx-universe-dark .nx-grain { mix-blend-mode: screen; opacity: 0.18; }
+
+/* ==========================================================================
+   LAYER 6 — stage + three-zone architecture
+   ========================================================================== */
+
+.nx-stage-shell {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1880px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .nx-stage-shell { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1280px) {
+  .nx-stage-shell { padding-inline: 2rem; }
+}
+
+@media (min-width: 1600px) {
+  .nx-stage-shell { padding-inline: 3rem; }
+}
+
+.nx-trizone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .nx-trizone {
+    grid-template-columns: 230px minmax(0, 1fr) 244px;
+    gap: 1.75rem;
+  }
+  .nx-trizone-wide {
+    grid-template-columns: 196px minmax(0, 1fr) 208px;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .nx-trizone {
+    grid-template-columns: 280px minmax(0, 1fr) 292px;
+    gap: 2.5rem;
+  }
+  .nx-trizone-wide {
+    grid-template-columns: 232px minmax(0, 1fr) 244px;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .nx-trizone {
+    grid-template-columns: 312px minmax(0, 1fr) 326px;
+    gap: 3rem;
+  }
+}
+
+/* Side technology environments */
+.nx-side-gallery {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  align-self: stretch;
+}
+
+.nx-side-sticky {
+  position: sticky;
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nx-gallery-shot {
+  position: relative;
+  filter: drop-shadow(0 26px 40px rgba(23, 27, 36, 0.18));
+}
+
+.nx-gallery-shot svg { display: block; width: 100%; height: auto; }
+
+.nx-gallery-label {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Mobile device rail: the side galleries become a compact horizontal strip */
+.nx-rail {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.nx-rail::-webkit-scrollbar { display: none; }
+
+.nx-rail > * {
+  flex: 0 0 auto;
+  width: 132px;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .nx-rail { display: none; }
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+
+.nx-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.nx-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.nx-kicker::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.nx-panel {
+  position: relative;
+  border-radius: var(--nx-radius-standard);
+}
+
+.nx-panel-major {
+  border-radius: var(--nx-radius-major);
+}
+
+.nx-rule { height: 1px; background: var(--nx-border); }
+.nx-universe-dark .nx-rule { background: rgba(255, 255, 255, 0.1); }
+
+/* Asymmetric overlap for editorial compositions */
+@media (min-width: 1024px) {
+  .nx-overlap-up { margin-top: -2.5rem; }
+  .nx-overlap-left { margin-left: -2.5rem; }
+}
+
+/* ==========================================================================
+   MULTI-MORPH MATERIALS
+   ========================================================================== */
+
+/* Glassmorphism: hierarchical frosting + top-left edge catchlight */
+.nx-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(250, 247, 241, 0.72) 100%);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(23, 27, 36, 0.04),
+    0 22px 48px -22px rgba(16, 47, 80, 0.16);
+}
+
+.nx-glass-dark {
+  background: linear-gradient(150deg, rgba(23, 27, 36, 0.94) 0%, rgba(16, 47, 80, 0.86) 100%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(234, 213, 166, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 247, 241, 0.14),
+    0 28px 60px -24px rgba(7, 10, 15, 0.65);
+}
+
+/* Liquidmorphism */
+.nx-liquid {
+  border-radius: 56% 44% 38% 62% / 44% 58% 42% 56%;
+  animation: nxLiquidFlow 15s ease-in-out infinite alternate;
+  will-change: border-radius, transform;
+}
+
+@keyframes nxLiquidFlow {
+  0% {
+    border-radius: 56% 44% 38% 62% / 44% 58% 42% 56%;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    border-radius: 42% 58% 60% 40% / 55% 40% 60% 45%;
+    transform: translate3d(12px, -14px, 0) scale(1.05);
+  }
+  100% {
+    border-radius: 50% 50% 44% 56% / 48% 54% 46% 52%;
+    transform: translate3d(-10px, 11px, 0) scale(0.98);
+  }
+}
+
+.nx-liquid-ripple {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nx-liquid-ripple::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at var(--nx-lx) var(--nx-ly), rgba(255, 135, 59, 0.20), rgba(39, 184, 172, 0.12) 32%, transparent 62%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms var(--nx-ease);
+}
+
+.nx-liquid-ripple:hover::after,
+.nx-liquid-ripple:focus-within::after { opacity: 1; }
+
+.nx-liquid-ripple > * { position: relative; z-index: 1; }
+
+/* Interactive liquid pool: organic surface that follows the pointer */
+.nx-liquid-pool {
+  position: relative;
+  border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at var(--nx-lx) var(--nx-ly), rgba(255, 255, 255, 0.32), transparent 55%),
+    conic-gradient(from 210deg at 55% 45%, #164F9B, #25B8B0 28%, #80DDD0 46%, #EAD5A6 64%, #F05D63 82%, #A91F42 100%);
+  filter: saturate(110%);
+  box-shadow:
+    inset 0 2px 22px rgba(255, 255, 255, 0.34),
+    inset 0 -18px 40px rgba(16, 47, 80, 0.45),
+    var(--nx-lift-3);
+  animation: nxLiquidFlow 18s ease-in-out infinite alternate;
+}
+
+.nx-liquid-pool::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(circle at var(--nx-lx) var(--nx-ly), rgba(255, 255, 255, 0.10) 0 1px, transparent 1px 16px);
+  mix-blend-mode: soft-light;
+  opacity: 0.7;
+}
+
+/* Skeuomorphism */
+.nx-skeuo-panel {
+  background: linear-gradient(180deg, #FFFDF9 0%, #F2ECE1 100%);
+  border: 1px solid #DFD5C3;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(23, 27, 36, 0.05),
+    0 16px 32px -16px rgba(23, 27, 36, 0.20);
+}
+
+.nx-skeuo-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECE4D5 100%);
+  border: 1px solid #D8CEBC;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 0 -1px #D8CEBC,
+    0 6px 12px -6px rgba(23, 27, 36, 0.24);
+  transition: transform 0.16s var(--nx-ease), box-shadow 0.16s var(--nx-ease), background 0.2s ease;
+}
+
+.nx-skeuo-btn:hover { background: linear-gradient(180deg, #FFFFFF 0%, #F4EDE2 100%); }
+
+.nx-skeuo-btn:active,
+.nx-skeuo-btn[aria-expanded="true"] {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 6px rgba(23, 27, 36, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Claymorphism */
+.nx-clay {
+  background: linear-gradient(145deg, #FFFDF8 0%, #F7EFE1 100%);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    12px 14px 28px rgba(23, 27, 36, 0.10),
+    -8px -8px 20px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 10px rgba(213, 166, 72, 0.12);
+}
+
+/* Neumorphism */
+.nx-neumorph {
+  background: var(--nx-surface);
+  box-shadow: 9px 9px 22px #E3DACB, -9px -9px 22px #FFFFFF;
+}
+
+.nx-neumorph-inset {
+  background: #F4EDE2;
+  box-shadow: inset 4px 4px 10px #DFD5C4, inset -4px -4px 10px #FFFFFF;
+}
+
+/* Chromemorphism — brushed titanium/silver sheen with sapphire & champagne bounce */
+.nx-chrome {
+  background:
+    radial-gradient(circle at var(--nx-lx) var(--nx-ly), rgba(255, 255, 255, 0.96) 0%, transparent 40%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 80% at 90% 100%, rgba(22, 79, 155, 0.18), transparent 60%),
+    linear-gradient(135deg, #FAF7F1 0%, #DDE1E4 26%, #FFFFFF 45%, #B8C0CA 68%, #EEF0F3 84%, #C9A45A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 2px rgba(23, 27, 36, 0.18),
+    0 18px 36px -16px rgba(16, 47, 80, 0.28);
+}
+
+/* IridescentMorph — subtle pearlescent foil (ruby, turquoise, champagne, warm silver) */
+.nx-iridescent {
+  background:
+    radial-gradient(circle at var(--nx-lx) var(--nx-ly), rgba(255, 255, 255, 0.52), transparent 45%),
+    linear-gradient(
+      130deg,
+      rgba(234, 213, 166, 0.50) 0%,
+      rgba(221, 225, 228, 0.42) 24%,
+      rgba(37, 184, 176, 0.24) 44%,
+      rgba(22, 79, 155, 0.16) 62%,
+      rgba(240, 93, 99, 0.22) 82%,
+      rgba(201, 164, 90, 0.36) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 16px 34px -18px rgba(169, 31, 66, 0.22);
+  background-size: 160% 160%;
+  animation: nxIridescentShift 18s ease-in-out infinite alternate;
+}
+
+@keyframes nxIridescentShift {
+  from { background-position: 0% 40%; }
+  to { background-position: 100% 60%; }
+}
+
+/* Papermorphism — engraved currency paper */
+.nx-paper {
+  background-color: #FFFDF9;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(201, 164, 90, 0.05) 0px, rgba(201, 164, 90, 0.05) 1px, transparent 1px, transparent 13px),
+    repeating-linear-gradient(90deg, rgba(18, 109, 104, 0.035) 0px, rgba(18, 109, 104, 0.035) 1px, transparent 1px, transparent 26px),
+    radial-gradient(120% 90% at 100% 0%, rgba(234, 213, 166, 0.26), transparent 60%);
+  border: 1px solid #E2DACB;
+  box-shadow:
+    0 12px 30px -18px rgba(23, 27, 36, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.78);
+}
+
+/* Holographic dark panel */
+.nx-holo {
+  background: linear-gradient(135deg, rgba(16, 47, 80, 0.92) 0%, rgba(23, 27, 36, 0.95) 55%, rgba(79, 23, 42, 0.90) 100%);
+  border: 1px solid rgba(128, 221, 208, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(128, 221, 208, 0.24),
+    0 0 30px -10px rgba(37, 184, 176, 0.32);
+}
+
+/* Brutalist accent tag */
+.nx-brutal-tag {
+  display: inline-block;
+  font-family: 'Source Code Pro', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  box-shadow: 3px 3px 0 currentColor;
+}
+
+/* Polymorphic transitions between materials */
+.nx-polymorph {
+  transition:
+    background-color 0.55s var(--nx-ease),
+    background 0.55s var(--nx-ease),
+    box-shadow 0.4s var(--nx-ease),
+    transform 0.4s var(--nx-ease),
+    border-color 0.35s ease;
+}
+
+.nx-polymorph:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--nx-lift-2), 0 0 0 1px rgba(8, 125, 90, 0.16);
+}
+
+/* ==========================================================================
+   3D DEVICE OBJECTS
+   ========================================================================== */
+
+.nx-phone-3d {
+  transform: perspective(1300px) rotateY(-15deg) rotateX(6deg);
+  transition: transform 0.6s var(--nx-ease), box-shadow 0.6s var(--nx-ease);
+  transform-style: preserve-3d;
+}
+
+.nx-phone-3d:hover {
+  transform: perspective(1300px) rotateY(-6deg) rotateX(2deg) translateY(-8px);
+}
+
+.nx-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--nx-ease);
+  will-change: transform;
+}
+
+.nx-device-frame {
+  position: relative;
+  border-radius: 34px;
+  padding: 8px;
+  background: linear-gradient(150deg, #F7F3EA 0%, #C9CFD8 18%, #FFFFFF 36%, #9BA4B1 62%, #E7E2D6 82%, #C6A25F 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 3px rgba(23, 27, 36, 0.28),
+    var(--nx-lift-3);
+}
+
+.nx-device-screen {
+  border-radius: 27px;
+  background:
+    radial-gradient(120% 90% at 80% 0%, rgba(41, 172, 131, 0.22), transparent 55%),
+    radial-gradient(100% 80% at 0% 100%, rgba(255, 101, 91, 0.14), transparent 55%),
+    #141821;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* Floating hardware chips in the side environments */
+.nx-float {
+  animation: nxFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes nxFloat {
+  from { transform: translate3d(0, 0, 0) rotate(0.001deg); }
+  to { transform: translate3d(0, -12px, 0) rotate(0.4deg); }
+}
+
+.nx-float-slow { animation-duration: 13s; }
+.nx-float-rev { animation-direction: alternate-reverse; }
+
+/* ==========================================================================
+   ACCESSIBILITY & PREFERENCES
+   ========================================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--nx-coral);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .nx-liquid,
+  .nx-iridescent,
+  .nx-float,
+  .nx-phone-3d,
+  .nx-aurora-layer::after,
+  .nx-liquid-pool {
+    animation: none !important;
+  }
+
+  .nx-phone-3d,
+  .nx-phone-3d:hover,
+  .nx-tilt,
+  .nx-polymorph {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .nx-cursor-light { display: none; }
+}

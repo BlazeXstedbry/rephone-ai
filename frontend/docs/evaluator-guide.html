@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaluator & Hackathon Judge Walkthrough — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link is-active" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Reviewers · 13-Point Hackathon Audit</span>
+      <h1>Evaluator & Hackathon Judge Walkthrough</h1>
+      <p class="doc-lead">Fast, evidence-based verification checklist covering data provenance, SQLite persistence, dual-solver math, RandomForest feature engineering, variant integrity, and automated tests.</p>
+
+      
+<h2 id="checks">1. Run All Verification Commands</h2>
+<pre class="doc-formula">PYTHONPATH=backend backend/.venv/bin/pytest backend/tests -v
+python3 frontend/validate_navigation.py
+for f in frontend/shared/js/*.js frontend/docs/docs.js; do node --check "$f" || exit 1; done</pre>
+
+<h2 id="thirteen">2. Complete 13-Point Evaluator Checklist</h2>
+<ol>
+  <li><strong>Dataset Origin &amp; Checksum:</strong> Verify <code>backend/data/raw/phones_primary.csv</code> (3,000 rows, Apache-2.0, SHA-256 verified) matches SQLite table <code>dataset_sources</code>.</li>
+  <li><strong>Why 2-Feature Models Exist:</strong> <code>age_years</code> + <code>storage_gb</code> enable closed-form SciPy OLS vs. manual NumPy Gradient Descent verification.</li>
+  <li><strong>Dual-Solver Parity:</strong> Check <code>GET /api/models/diagnostics</code> — mean held-out prediction delta between SVD OLS and manual NumPy GD is <code>&#8377;0.0421</code>.</li>
+  <li><strong>Why 22-Feature RandomForest Exists:</strong> Captures brand, model, launch price, RAM, battery health, screen crack, 5G, and box state, raising test R² from <code>0.1900</code> to <code>0.9724</code>.</li>
+  <li><strong>Clean Train/Test Evaluation:</strong> Deterministic 80/20 split (2,400 train / 600 held-out test, seed 42) — metrics are never reported on training rows alone.</li>
+  <li><strong>Database Design &amp; Migrations:</strong> Alembic revision <code>f3a1c8e24b90</code> manages 14 SQLite tables including full provenance and valuation history.</li>
+  <li><strong>Variant RAM/Storage Integrity:</strong> Price Simulator strictly locks storage/RAM choices to real combinations returned by <code>GET /api/phones/{id}/variants</code> (no cross-product fabrication).</li>
+  <li><strong>Conflict &amp; Missing-Spec Transparency:</strong> 662 CSV processor conflicts logged in <code>data_conflicts</code>; missing RAM displays cleanly without guessing.</li>
+  <li><strong>External Provider Isolation:</strong> Unconfigured APIs report standardized <code>missing_credentials</code> statuses and never fabricate marketplace listings or mix active asks into training targets.</li>
+  <li><strong>Safe Retraining &amp; Isolation:</strong> <code>POST /api/math/experiment</code> never modifies production; <code>POST /api/retrain</code> stages isolated candidates prior to atomic <code>os.replace()</code> promotion.</li>
+  <li><strong>Exact Explainability:</strong> Waterfall attribution reconstruction error equals <code>&#8377;0.0000</code>, with explicit non-causation disclosure for RandomForest importance.</li>
+  <li><strong>Zero Hardcoded Frontend Formulas:</strong> All numbers and charts render live JSON from FastAPI responses.</li>
+  <li><strong>Standalone HTML Architecture Preserved:</strong> All 11 screens plus 20 offline documentation guides work cleanly without React/Vite.</li>
+</ol>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/model_laboratory_rephone_ai/code.html">Inspect Model Laboratory &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/getting-started.html">&larr; Getting Started (11-Step Guide)</a><a href="/docs/phone-selection.html">Phone Selection & Catalogue &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#checks">1. Run automated backend, JS & nav suites</a>
+<a href="#thirteen">2. Complete 13-point evaluator audit checklist</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

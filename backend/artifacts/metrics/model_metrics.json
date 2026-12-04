@@ -1,0 +1,1659 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at_utc": "2026-12-04T02:40:06.096932+00:00",
+  "baseline": {
+    "model_version": "v1.0.0",
+    "trained_at_utc": "2026-12-04T02:40:03.833476+00:00",
+    "split_info": {
+      "train_rows": 2400,
+      "test_rows": 600,
+      "total_deploy_rows": 3000,
+      "test_size": 0.2,
+      "random_seed": 42
+    },
+    "naive_median_baseline": {
+      "median_prediction_inr": 17800.0,
+      "mae": 9198.1667,
+      "mse": 152250050.0,
+      "rmse": 12338.9647,
+      "r2": -0.040033,
+      "medae": 7200.0
+    },
+    "ols": {
+      "held_out_test": {
+        "mae": 9024.4296,
+        "mse": 118574515.3988,
+        "rmse": 10889.1926,
+        "r2": 0.190007,
+        "medae": 8130.822
+      },
+      "train": {
+        "mae": 8849.0702,
+        "mse": 117650186.47,
+        "rmse": 10846.6671,
+        "r2": 0.221,
+        "medae": 7898.5699
+      },
+      "training_time_ms": 0.9524,
+      "raw_formula_max_error": 3.637978807091713e-12,
+      "deploy_summary": {
+        "algorithm": "SciPy Ordinary Least Squares (scipy.linalg.lstsq)",
+        "theta_scaled": [
+          1.3668857278006546e-16,
+          -0.46401234261782276,
+          -0.003151528933769866
+        ],
+        "raw_coefficients": {
+          "b0_intercept": 30898.00378520459,
+          "b1_age_years": -4137.700467294782,
+          "b2_storage_gb": -0.31693175527886464
+        },
+        "equation": "P = 30,898.00 - 4,137.70 \u00d7 Age - 0.32 \u00d7 Storage",
+        "singular_values": [
+          54.81406952194209,
+          54.772255750516614,
+          54.73041003357905
+        ],
+        "numerical_rank": 3,
+        "condition_number": 1.0015285741201594,
+        "training_time_ms": 0.0829,
+        "residual_sum_of_squares_scaled": 2354.034439694781
+      },
+      "eval_summary": {
+        "algorithm": "SciPy Ordinary Least Squares (scipy.linalg.lstsq)",
+        "theta_scaled": [
+          -1.1262336500627525e-18,
+          -0.47009749512797316,
+          0.0011970849328447023
+        ],
+        "raw_coefficients": {
+          "b0_intercept": 31006.578423710416,
+          "b1_age_years": -4197.478811905544,
+          "b2_storage_gb": 0.12046455060725421
+        },
+        "equation": "P = 31,006.58 - 4,197.48 \u00d7 Age + 0.12 \u00d7 Storage",
+        "singular_values": [
+          49.13387727801013,
+          48.989794855663554,
+          48.84528742498565
+        ],
+        "numerical_rank": 3,
+        "condition_number": 1.005908243522319,
+        "training_time_ms": 0.9524,
+        "residual_sum_of_squares_scaled": 1869.600676841937
+      }
+    },
+    "gradient_descent": {
+      "held_out_test": {
+        "mae": 9024.4289,
+        "mse": 118574475.8855,
+        "rmse": 10889.1908,
+        "r2": 0.190008,
+        "medae": 8130.859
+      },
+      "train": {
+        "mae": 8849.0702,
+        "mse": 117650186.4726,
+        "rmse": 10846.6671,
+        "r2": 0.221,
+        "medae": 7898.5645
+      },
+      "training_time_ms": 6.5771,
+      "raw_formula_max_error": 3.637978807091713e-12,
+      "deploy_summary": {
+        "algorithm": "NumPy Manual Gradient Descent",
+        "theta_scaled": [
+          1.2678746941219296e-16,
+          -0.46400805632245,
+          -0.0031515776929001366
+        ],
+        "raw_coefficients": {
+          "b0_intercept": 30897.911104912124,
+          "b1_age_years": -4137.662245452952,
+          "b2_storage_gb": -0.316936658713695
+        },
+        "equation": "P = 30,897.91 - 4,137.66 \u00d7 Age - 0.32 \u00d7 Storage",
+        "learning_rate": 0.05,
+        "max_iterations": 5000,
+        "iterations_completed": 226,
+        "initial_loss": 0.5,
+        "final_loss": 0.3923390732916506,
+        "converged": true,
+        "stop_reason": "converged_delta_below_1e-12",
+        "training_time_ms": 3.4913
+      },
+      "eval_summary": {
+        "algorithm": "NumPy Manual Gradient Descent",
+        "theta_scaled": [
+          5.096473012130196e-17,
+          -0.47009336047953465,
+          0.001197364968973613
+        ],
+        "raw_coefficients": {
+          "b0_intercept": 31006.482553252004,
+          "b1_age_years": -4197.441893820688,
+          "b2_storage_gb": 0.12049273108592991
+        },
+        "equation": "P = 31,006.48 - 4,197.44 \u00d7 Age + 0.12 \u00d7 Storage",
+        "learning_rate": 0.05,
+        "max_iterations": 5000,
+        "iterations_completed": 227,
+        "initial_loss": 0.5,
+        "final_loss": 0.38950014101731706,
+        "converged": true,
+        "stop_reason": "converged_delta_below_1e-12",
+        "training_time_ms": 6.5771
+      }
+    },
+    "model_comparison_held_out": {
+      "mean_abs_prediction_diff_inr": 0.042102,
+      "max_abs_prediction_diff_inr": 0.103148,
+      "intercept_diff_inr": 0.09587,
+      "age_coeff_diff_inr": 0.036918,
+      "storage_coeff_diff_inr": 2.8e-05
+    },
+    "residual_quantiles": {
+      "ols": {
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "q_low_inr": -12150.92,
+        "q_median_inr": -3203.95,
+        "q_high_inr": 15370.94,
+        "label": "Estimated validation-error range (80% empirical held-out residual quantiles)"
+      },
+      "gradient_descent": {
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "q_low_inr": -12150.9,
+        "q_median_inr": -3203.99,
+        "q_high_inr": 15370.93,
+        "label": "Estimated validation-error range (80% empirical held-out residual quantiles)"
+      }
+    },
+    "cross_validation_5fold_train_only": {
+      "n_splits": 5,
+      "ols": {
+        "mae_mean": 8864.54,
+        "rmse_mean": 10860.04,
+        "r2_mean": 0.217194
+      },
+      "gradient_descent": {
+        "mae_mean": 8864.54,
+        "rmse_mean": 10860.04,
+        "r2_mean": 0.217194
+      }
+    },
+    "grouped_model_validation": {
+      "group_column": "model",
+      "unique_groups": 38,
+      "n_splits": 5,
+      "ols_mae_mean": 9002.13,
+      "ols_rmse_mean": 10857.68,
+      "ols_r2_mean": 0.172358
+    },
+    "parity_samples": [
+      {
+        "actual_inr": 10500.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -12142.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 15800.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -6842.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 12300.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -6129.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 11400.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -15424.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 58600.0,
+        "ols_pred_inr": 31037.42,
+        "gd_pred_inr": 31037.33,
+        "ols_residual_inr": 27562.58,
+        "age_years": 0.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 11800.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -15024.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 27900.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": 9470.44,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10900.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -11727.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 22600.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": -8422.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 32100.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 9472.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 43900.0,
+        "ols_pred_inr": 31037.42,
+        "gd_pred_inr": 31037.33,
+        "ols_residual_inr": 12862.58,
+        "age_years": 0.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 24100.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -2724.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 17600.0,
+        "ols_pred_inr": 18421.85,
+        "gd_pred_inr": 18421.87,
+        "ols_residual_inr": -821.85,
+        "age_years": 3.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 12500.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -14370.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 8700.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -13942.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 15000.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -3444.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 25000.0,
+        "ols_pred_inr": 22619.33,
+        "gd_pred_inr": 22619.31,
+        "ols_residual_inr": 2380.67,
+        "age_years": 2.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 32700.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": 14270.44,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 12400.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -10242.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 7800.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -14827.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 7300.0,
+        "ols_pred_inr": 14232.08,
+        "gd_pred_inr": 14232.14,
+        "ols_residual_inr": -6932.08,
+        "age_years": 4.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 58900.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": 32060.06,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 24100.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -2770.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 17400.0,
+        "ols_pred_inr": 18475.82,
+        "gd_pred_inr": 18475.85,
+        "ols_residual_inr": -1075.82,
+        "age_years": 3.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 7500.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -10944.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 17400.0,
+        "ols_pred_inr": 14278.34,
+        "gd_pred_inr": 14278.41,
+        "ols_residual_inr": 3121.66,
+        "age_years": 4.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 21400.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -5439.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 17800.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": 3552.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 16900.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -1544.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 17800.0,
+        "ols_pred_inr": 14224.37,
+        "gd_pred_inr": 14224.43,
+        "ols_residual_inr": 3575.63,
+        "age_years": 4.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 10000.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -8444.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 21600.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": 11565.4,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 24100.0,
+        "ols_pred_inr": 31037.42,
+        "gd_pred_inr": 31037.33,
+        "ols_residual_inr": -6937.42,
+        "age_years": 0.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 26800.0,
+        "ols_pred_inr": 18421.85,
+        "gd_pred_inr": 18421.87,
+        "ols_residual_inr": 8378.15,
+        "age_years": 3.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 12800.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -9827.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 21900.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": 7652.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 6500.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -3534.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 18700.0,
+        "ols_pred_inr": 31037.42,
+        "gd_pred_inr": 31037.33,
+        "ols_residual_inr": -12337.42,
+        "age_years": 0.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 6400.0,
+        "ols_pred_inr": 18475.82,
+        "gd_pred_inr": 18475.85,
+        "ols_residual_inr": -12075.82,
+        "age_years": 3.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 18600.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -8239.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 7700.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -14942.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 12200.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -2047.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 15100.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -7542.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 14200.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -4229.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10600.0,
+        "ols_pred_inr": 22619.33,
+        "gd_pred_inr": 22619.31,
+        "ols_residual_inr": -12019.33,
+        "age_years": 2.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 48400.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": 17378.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 33800.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": 15370.44,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 19800.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -7070.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 5800.0,
+        "ols_pred_inr": 14232.08,
+        "gd_pred_inr": 14232.14,
+        "ols_residual_inr": -8432.08,
+        "age_years": 4.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 7200.0,
+        "ols_pred_inr": 14278.34,
+        "gd_pred_inr": 14278.41,
+        "ols_residual_inr": -7078.34,
+        "age_years": 4.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 20500.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -6339.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 13000.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -1247.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 7700.0,
+        "ols_pred_inr": 18475.82,
+        "gd_pred_inr": 18475.85,
+        "ols_residual_inr": -10775.82,
+        "age_years": 3.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 9400.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -634.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 8900.0,
+        "ols_pred_inr": 10050.02,
+        "gd_pred_inr": 10050.12,
+        "ols_residual_inr": -1150.02,
+        "age_years": 5.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 37500.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": 10675.48,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 36500.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": 9660.06,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 41200.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 18572.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 3700.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -6334.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10600.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -3647.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 12300.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -1947.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 15400.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -3044.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 8300.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -10129.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 46100.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": 15078.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 15700.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -6927.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 18800.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -8039.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 17400.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -5227.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10800.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -7644.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 8400.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -14227.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 57400.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": 30560.06,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 23600.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": 5170.44,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 6500.0,
+        "ols_pred_inr": 10050.02,
+        "gd_pred_inr": 10050.12,
+        "ols_residual_inr": -3550.02,
+        "age_years": 5.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 19700.0,
+        "ols_pred_inr": 18421.85,
+        "gd_pred_inr": 18421.87,
+        "ols_residual_inr": 1278.15,
+        "age_years": 3.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 11700.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -15170.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 15400.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -3044.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 44000.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 21372.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 15400.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -3044.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 12600.0,
+        "ols_pred_inr": 22619.33,
+        "gd_pred_inr": 22619.31,
+        "ols_residual_inr": -10019.33,
+        "age_years": 2.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 5700.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -8547.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 20300.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": -10722.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 19000.0,
+        "ols_pred_inr": 22619.33,
+        "gd_pred_inr": 22619.31,
+        "ols_residual_inr": -3619.33,
+        "age_years": 2.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 27900.0,
+        "ols_pred_inr": 18421.85,
+        "gd_pred_inr": 18421.87,
+        "ols_residual_inr": 9478.15,
+        "age_years": 3.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 13000.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -5429.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 18100.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": 3852.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 22600.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -42.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 18400.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -8470.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 36900.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 14272.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 13100.0,
+        "ols_pred_inr": 18475.82,
+        "gd_pred_inr": 18475.85,
+        "ols_residual_inr": -5375.82,
+        "age_years": 3.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 5600.0,
+        "ols_pred_inr": 10050.02,
+        "gd_pred_inr": 10050.12,
+        "ols_residual_inr": -4450.02,
+        "age_years": 5.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 14800.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -3629.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 12000.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -10642.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 9100.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -13527.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 14600.0,
+        "ols_pred_inr": 18475.82,
+        "gd_pred_inr": 18475.85,
+        "ols_residual_inr": -3875.82,
+        "age_years": 3.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 50000.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": 18978.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 16300.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -2144.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 10000.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -16824.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 3400.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -6634.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 8700.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -9744.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 19800.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -7024.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 12200.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -10427.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10600.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -12027.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 6300.0,
+        "ols_pred_inr": 22673.3,
+        "gd_pred_inr": 22673.29,
+        "ols_residual_inr": -16373.3,
+        "age_years": 2.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 9800.0,
+        "ols_pred_inr": 14224.37,
+        "gd_pred_inr": 14224.43,
+        "ols_residual_inr": -4424.37,
+        "age_years": 4.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 29800.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": -1222.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 8400.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -5847.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 29000.0,
+        "ols_pred_inr": 31068.26,
+        "gd_pred_inr": 31068.17,
+        "ols_residual_inr": -2068.26,
+        "age_years": 0.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 8700.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -1334.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 10400.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": -12227.04,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 8100.0,
+        "ols_pred_inr": 10080.86,
+        "gd_pred_inr": 10080.97,
+        "ols_residual_inr": -1980.86,
+        "age_years": 5.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 21600.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": -9422.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 14100.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": -8542.46,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 12900.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": 2865.4,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 29500.0,
+        "ols_pred_inr": 22673.3,
+        "gd_pred_inr": 22673.29,
+        "ols_residual_inr": 6826.7,
+        "age_years": 2.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 30100.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": 3275.48,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 35100.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": 12457.54,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 17700.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -9139.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 9800.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -4447.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 26300.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -524.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 29600.0,
+        "ols_pred_inr": 14232.08,
+        "gd_pred_inr": 14232.14,
+        "ols_residual_inr": 15367.92,
+        "age_years": 4.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 6500.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -3534.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 15900.0,
+        "ols_pred_inr": 10050.02,
+        "gd_pred_inr": 10050.12,
+        "ols_residual_inr": 5849.98,
+        "age_years": 5.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 11500.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -6944.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 55300.0,
+        "ols_pred_inr": 22619.33,
+        "gd_pred_inr": 22619.31,
+        "ols_residual_inr": 32680.67,
+        "age_years": 2.0,
+        "storage_gb": 64.0
+      },
+      {
+        "actual_inr": 10000.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -4247.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 5900.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -4134.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 33100.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": 14670.44,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 59000.0,
+        "ols_pred_inr": 31037.42,
+        "gd_pred_inr": 31037.33,
+        "ols_residual_inr": 27962.58,
+        "age_years": 0.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 25100.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": 2457.54,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 42700.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 20072.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 29900.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": 3060.06,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 23200.0,
+        "ols_pred_inr": 14278.34,
+        "gd_pred_inr": 14278.41,
+        "ols_residual_inr": 8921.66,
+        "age_years": 4.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 43600.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": 16760.06,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 7200.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -11244.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 43500.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 20872.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 34500.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 11872.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 29000.0,
+        "ols_pred_inr": 22642.46,
+        "gd_pred_inr": 22642.44,
+        "ols_residual_inr": 6357.54,
+        "age_years": 2.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 7700.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -19139.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 14700.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": 452.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 34000.0,
+        "ols_pred_inr": 14232.08,
+        "gd_pred_inr": 14232.14,
+        "ols_residual_inr": 19767.92,
+        "age_years": 4.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 12400.0,
+        "ols_pred_inr": 18444.98,
+        "gd_pred_inr": 18445.0,
+        "ols_residual_inr": -6044.98,
+        "age_years": 3.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 10300.0,
+        "ols_pred_inr": 14247.5,
+        "gd_pred_inr": 14247.56,
+        "ols_residual_inr": -3947.5,
+        "age_years": 4.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 19700.0,
+        "ols_pred_inr": 31022.0,
+        "gd_pred_inr": 31021.91,
+        "ols_residual_inr": -11322.0,
+        "age_years": 0.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 24500.0,
+        "ols_pred_inr": 22627.04,
+        "gd_pred_inr": 22627.02,
+        "ols_residual_inr": 1872.96,
+        "age_years": 2.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 3900.0,
+        "ols_pred_inr": 10034.6,
+        "gd_pred_inr": 10034.7,
+        "ols_residual_inr": -6134.6,
+        "age_years": 5.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 16400.0,
+        "ols_pred_inr": 18429.56,
+        "gd_pred_inr": 18429.58,
+        "ols_residual_inr": -2029.56,
+        "age_years": 3.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 9000.0,
+        "ols_pred_inr": 14232.08,
+        "gd_pred_inr": 14232.14,
+        "ols_residual_inr": -5232.08,
+        "age_years": 4.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 14300.0,
+        "ols_pred_inr": 26870.78,
+        "gd_pred_inr": 26870.73,
+        "ols_residual_inr": -12570.78,
+        "age_years": 1.0,
+        "storage_gb": 512.0
+      },
+      {
+        "actual_inr": 17900.0,
+        "ols_pred_inr": 26824.52,
+        "gd_pred_inr": 26824.46,
+        "ols_residual_inr": -8924.52,
+        "age_years": 1.0,
+        "storage_gb": 128.0
+      },
+      {
+        "actual_inr": 20500.0,
+        "ols_pred_inr": 26839.94,
+        "gd_pred_inr": 26839.89,
+        "ols_residual_inr": -6339.94,
+        "age_years": 1.0,
+        "storage_gb": 256.0
+      },
+      {
+        "actual_inr": 6400.0,
+        "ols_pred_inr": 10050.02,
+        "gd_pred_inr": 10050.12,
+        "ols_residual_inr": -3650.02,
+        "age_years": 5.0,
+        "storage_gb": 256.0
+      }
+    ]
+  },
+  "advanced": {
+    "available": true,
+    "model_version": "v1.0.0",
+    "algorithm": "Scikit-learn RandomForestRegressor (n_estimators=200, min_samples_leaf=2)",
+    "numeric_features": [
+      "launch_price_inr",
+      "launch_year",
+      "age_years",
+      "ram_gb",
+      "storage_gb",
+      "display_hz",
+      "battery_health_pct",
+      "camera_mp"
+    ],
+    "categorical_features": [
+      "brand",
+      "model",
+      "city",
+      "seller_type",
+      "processor",
+      "condition",
+      "screen_crack",
+      "scratches",
+      "box",
+      "charger",
+      "invoice",
+      "warranty",
+      "network",
+      "repair_history"
+    ],
+    "held_out_test": {
+      "mae": 1231.7112,
+      "mse": 4044140.3437,
+      "rmse": 2011.0048,
+      "r2": 0.972374,
+      "medae": 694.8509
+    },
+    "train": {
+      "mae": 588.1854,
+      "mse": 977092.1179,
+      "rmse": 988.4797,
+      "r2": 0.99353,
+      "medae": 317.3322
+    },
+    "overfitting_diagnostics": {
+      "train_minus_test_r2_gap": 0.021156,
+      "test_minus_train_mae_inr": 643.53,
+      "note": "Positive R\u00b2 gap indicates variance between training fit and held-out test generalization; all metrics are evaluated on the exact same 20% test split as baseline models."
+    },
+    "training_time_ms": 216.87,
+    "deploy_training_time_ms": 231.38,
+    "residual_quantiles": {
+      "lower_quantile": 0.1,
+      "upper_quantile": 0.9,
+      "q_low_inr": -1999.56,
+      "q_median_inr": 46.95,
+      "q_high_inr": 1694.03,
+      "label": "Estimated validation-error range (80% empirical held-out residual quantiles)"
+    },
+    "gini_feature_importance": [
+      {
+        "feature": "launch_price_inr",
+        "importance": 0.627023
+      },
+      {
+        "feature": "age_years",
+        "importance": 0.127348
+      },
+      {
+        "feature": "launch_year",
+        "importance": 0.12607
+      },
+      {
+        "feature": "condition",
+        "importance": 0.053951
+      },
+      {
+        "feature": "screen_crack",
+        "importance": 0.020335
+      },
+      {
+        "feature": "model",
+        "importance": 0.013953
+      },
+      {
+        "feature": "brand",
+        "importance": 0.00747
+      },
+      {
+        "feature": "battery_health_pct",
+        "importance": 0.004893
+      },
+      {
+        "feature": "repair_history",
+        "importance": 0.003586
+      },
+      {
+        "feature": "processor",
+        "importance": 0.002574
+      },
+      {
+        "feature": "scratches",
+        "importance": 0.001997
+      },
+      {
+        "feature": "city",
+        "importance": 0.001993
+      },
+      {
+        "feature": "camera_mp",
+        "importance": 0.001647
+      },
+      {
+        "feature": "ram_gb",
+        "importance": 0.001287
+      },
+      {
+        "feature": "warranty",
+        "importance": 0.001214
+      },
+      {
+        "feature": "display_hz",
+        "importance": 0.00094
+      },
+      {
+        "feature": "invoice",
+        "importance": 0.000899
+      },
+      {
+        "feature": "storage_gb",
+        "importance": 0.000817
+      },
+      {
+        "feature": "box",
+        "importance": 0.000791
+      },
+      {
+        "feature": "seller_type",
+        "importance": 0.000589
+      },
+      {
+        "feature": "charger",
+        "importance": 0.000458
+      },
+      {
+        "feature": "network",
+        "importance": 0.000165
+      }
+    ],
+    "permutation_importance": [
+      {
+        "feature": "launch_price_inr",
+        "mae_increase_inr": 9666.81,
+        "std_inr": 333.7
+      },
+      {
+        "feature": "launch_year",
+        "mae_increase_inr": 2229.71,
+        "std_inr": 102.68
+      },
+      {
+        "feature": "age_years",
+        "mae_increase_inr": 2099.81,
+        "std_inr": 103.8
+      },
+      {
+        "feature": "condition",
+        "mae_increase_inr": 1436.45,
+        "std_inr": 61.15
+      },
+      {
+        "feature": "screen_crack",
+        "mae_increase_inr": 534.94,
+        "std_inr": 21.1
+      },
+      {
+        "feature": "model",
+        "mae_increase_inr": 122.64,
+        "std_inr": 9.86
+      },
+      {
+        "feature": "brand",
+        "mae_increase_inr": 110.26,
+        "std_inr": 7.8
+      },
+      {
+        "feature": "repair_history",
+        "mae_increase_inr": 55.44,
+        "std_inr": 11.66
+      },
+      {
+        "feature": "battery_health_pct",
+        "mae_increase_inr": 18.08,
+        "std_inr": 6.19
+      },
+      {
+        "feature": "warranty",
+        "mae_increase_inr": 7.78,
+        "std_inr": 2.79
+      },
+      {
+        "feature": "city",
+        "mae_increase_inr": 5.14,
+        "std_inr": 3.0
+      },
+      {
+        "feature": "scratches",
+        "mae_increase_inr": 4.05,
+        "std_inr": 2.17
+      },
+      {
+        "feature": "charger",
+        "mae_increase_inr": 3.84,
+        "std_inr": 2.16
+      },
+      {
+        "feature": "network",
+        "mae_increase_inr": 0.68,
+        "std_inr": 0.51
+      },
+      {
+        "feature": "ram_gb",
+        "mae_increase_inr": 0.36,
+        "std_inr": 1.8
+      },
+      {
+        "feature": "invoice",
+        "mae_increase_inr": 0.19,
+        "std_inr": 5.42
+      },
+      {
+        "feature": "processor",
+        "mae_increase_inr": -1.42,
+        "std_inr": 2.01
+      },
+      {
+        "feature": "box",
+        "mae_increase_inr": -1.86,
+        "std_inr": 3.04
+      },
+      {
+        "feature": "seller_type",
+        "mae_increase_inr": -2.51,
+        "std_inr": 0.82
+      },
+      {
+        "feature": "storage_gb",
+        "mae_increase_inr": -3.58,
+        "std_inr": 2.78
+      },
+      {
+        "feature": "display_hz",
+        "mae_increase_inr": -4.48,
+        "std_inr": 2.35
+      },
+      {
+        "feature": "camera_mp",
+        "mae_increase_inr": -6.13,
+        "std_inr": 5.81
+      }
+    ]
+  }
+}

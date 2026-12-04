@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Price Simulator & Dual Prediction Engine — RePhone AI NEXUS Docs</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/docs/docs.css" />
+</head>
+<body>
+  <div id="docProgressBar" class="doc-progress" aria-hidden="true"></div>
+
+  <header class="doc-header">
+    <div class="doc-header-inner">
+      <a class="doc-brand" href="/docs/index.html">
+        <span class="doc-brand-mark">AI</span>
+        <span>
+          <span class="doc-brand-title" style="display:block">RePhone AI Docs</span>
+          <span class="doc-brand-sub" style="display:block">NEXUS Learning Centre</span>
+        </span>
+      </a>
+
+      <div class="doc-search-wrap">
+        <span class="doc-search-icon" aria-hidden="true">&#8981;</span>
+        <input id="docSearchInput" class="doc-search-input" type="search" placeholder="Search 20 guides, OLS, GD, providers, troubleshooting, glossary…" aria-label="Search documentation" />
+        <div id="docSearchResults" class="doc-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <div class="doc-actions">
+        <button id="docMenuToggle" class="doc-menu-toggle" type="button">Menu &#9662;</button>
+        <a class="doc-back-btn" href="/overview_rephone_ai/code.html">&larr; Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="docSidebar" class="doc-sidebar" aria-label="Documentation Navigation">
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Start & Navigation</p>
+<a class="doc-nav-link" href="/docs/index.html">Documentation Hub</a>
+<a class="doc-nav-link" href="/docs/getting-started.html">Getting Started (11-Step Guide)</a>
+<a class="doc-nav-link" href="/docs/evaluator-guide.html">Evaluator Walkthrough</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Valuation Studio</p>
+<a class="doc-nav-link" href="/docs/phone-selection.html">Phone Selection & Catalogue</a>
+<a class="doc-nav-link is-active" href="/docs/price-simulator.html">Price Simulator</a>
+<a class="doc-nav-link" href="/docs/understanding-predictions.html">Understanding Predictions</a>
+<a class="doc-nav-link" href="/docs/advanced-valuation.html">Advanced RF Studio</a>
+<a class="doc-nav-link" href="/docs/fair-deal.html">Fair Deal Detector</a>
+<a class="doc-nav-link" href="/docs/depreciation.html">Depreciation Simulator</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">ML & Mathematics</p>
+<a class="doc-nav-link" href="/docs/model-laboratory.html">Model Laboratory (OLS/GD)</a>
+<a class="doc-nav-link" href="/docs/explainable-ai.html">Explainable AI</a>
+<a class="doc-nav-link" href="/docs/mathematical-playground.html">Mathematical Playground</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Data & Operations</p>
+<a class="doc-nav-link" href="/docs/market-intelligence.html">Dataset Intelligence</a>
+<a class="doc-nav-link" href="/docs/dataset-explorer.html">Dataset Explorer</a>
+<a class="doc-nav-link" href="/docs/model-retraining.html">Model Retraining Pipeline</a>
+<a class="doc-nav-link" href="/docs/data-and-limitations.html">Data & Limitations</a>
+</div>
+<div class="doc-nav-group">
+<p class="doc-nav-group__title">Engineering & Help</p>
+<a class="doc-nav-link" href="/docs/provider-settings.html">External Provider Settings</a>
+<a class="doc-nav-link" href="/docs/technical-architecture.html">Technical Architecture</a>
+<a class="doc-nav-link" href="/docs/faq.html">FAQ & Troubleshooting</a>
+<a class="doc-nav-link" href="/docs/glossary.html">Glossary (22 Terms)</a>
+</div>
+</aside>
+
+    <main class="doc-main">
+      <span class="doc-kicker">Screen 2 · Core Valuation Calculator</span>
+      <h1>Price Simulator & Dual Prediction Engine</h1>
+      <p class="doc-lead">How RePhone AI's primary calculator evaluates SciPy OLS and NumPy Gradient Descent side-by-side alongside the 22-feature RandomForest estimate and persistent SQLite history.</p>
+
+      
+<h2 id="purpose">1. What This Page Is For &amp; Required Inputs</h2>
+<p>The Price Simulator estimates current resale value in INR using two independent 2-feature linear solvers (<strong>SciPy OLS</strong> and <strong>NumPy Gradient Descent</strong>) plus a separate <strong>22-feature RandomForestRegressor</strong> panel.</p>
+<div class="doc-table-wrap">
+  <table class="doc-table">
+    <thead><tr><th>Field</th><th>Meaning</th><th>Used By</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Brand / Model / Region / Variant</strong></td><td>Verified smartphone hardware profile from SQLite.</td><td>RandomForest (brand, launch price, RAM, SoC) + 3D preview</td></tr>
+      <tr><td><strong>Device Age (0–6 yrs)</strong></td><td>Elapsed ownership duration entered via slider.</td><td>OLS, Gradient Descent, and RandomForest</td></tr>
+      <tr><td><strong>Storage (GB)</strong></td><td>Locked to valid model tiers in Catalogue Mode; open in Custom Mode.</td><td>OLS, Gradient Descent, and RandomForest</td></tr>
+      <tr><td><strong>Physical Condition &amp; Battery %</strong></td><td>Wear grade (Excellent/Good/Fair/Poor) &amp; battery capacity %.</td><td>RandomForest only (baseline 2-feature models omit these)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="steps">2. Step-by-Step Usage &amp; What Happens After Selection</h2>
+<p>Every selector or slider change calls <code>POST /api/predict/basic</code> (for OLS, GD, arithmetic mean, and 80% empirical validation-error range), <code>POST /api/depreciation</code> (for the 0–5y side curve), and <code>POST /api/predict/advanced</code> (for the 22-feature RandomForest estimate). Click <strong>Save to DB</strong> to insert a timestamped row into SQLite <code>valuation_history</code>.</p>
+<div class="doc-formula">SciPy OLS (Deploy):   P = 30,898.00 &minus; 4,137.70 &times; Age &minus; 0.32 &times; Storage
+NumPy GD  (Deploy):   P = 30,897.91 &minus; 4,137.66 &times; Age &minus; 0.32 &times; Storage</div>
+
+<h2 id="chart-guide">3. Price vs. Age Curve Chart Explained</h2>
+<ul>
+  <li><strong>X-Axis:</strong> Device age from <code>0y</code> to <code>5.0y</code>.</li>
+  <li><strong>Y-Axis:</strong> Predicted resale value in INR at the currently selected storage capacity.</li>
+  <li><strong>Solid Coral Line (<code>#F05D63</code>):</strong> SciPy OLS analytical trajectory.</li>
+  <li><strong>Dashed Turquoise Line (<code>#25B8B0</code>):</strong> NumPy Gradient Descent trajectory (tracks directly on top of OLS).</li>
+  <li><strong>Ruby Dot (<code>#A91F42</code>):</strong> Your active input device position along the curve.</li>
+</ul>
+
+<h2 id="limits">4. Limitations, Unavailable States &amp; FAQs</h2>
+<p><strong>Baseline limitation:</strong> Because OLS and GD see only <em>Age</em> and <em>Storage</em>, they return the exact same baseline price for a budget phone and a flagship at equal age and storage. Use the <strong>Device-Aware Mode (22-Feat RF)</strong> card right beneath them to account for brand, launch price, chipset, RAM, condition, and battery health.</p>
+<details class="doc-details">
+  <summary>Technical Deep-Dive: OLS vs. GD Mean Estimate &amp; Agreement Check</summary>
+  <p>For <code>Age = 2.0y, Storage = 128 GB</code>, SciPy OLS outputs <code>&#8377;22,582.04</code> and NumPy GD outputs <code>&#8377;22,582.02</code> (<code>&Delta; = &#8377;0.0169</code>). The <em>Mean Est.</em> field displays their simple arithmetic mean, not a stacked meta-learner.</p>
+</details>
+
+
+      <div class="doc-try-bar">
+        <span>Ready to inspect live data against SQLite and saved ML models?</span>
+        <a href="/price_simulator_rephone_ai/code.html">Launch Price Simulator &rarr;</a>
+      </div>
+
+      <div class="doc-pager"><a href="/docs/phone-selection.html">&larr; Phone Selection & Catalogue</a><a href="/docs/understanding-predictions.html">Understanding Predictions &rarr;</a></div>
+    </main>
+
+    <aside class="doc-toc" aria-label="On this page"><p class="doc-toc__title">On this page</p><a href="#purpose">1. What this screen does & inputs</a>
+<a href="#steps">2. Step-by-step usage & results</a>
+<a href="#chart-guide">3. Side graph explained (Axes & Colours)</a>
+<a href="#limits">4. Limitations, unavailable states & FAQs</a></aside>
+  </div>
+
+  <script src="/docs/docs.js"></script>
+</body>
+</html>

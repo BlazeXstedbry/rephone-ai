@@ -1,0 +1,10 @@
+backend/.venv
+.venv
+backups
+frontend_backup
+backend/tests
+.pytest_cache
+**/__pycache__
+*.pyc
+.git
+.DS_Store

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>RePhone AI — NEXUS | Dataset Intelligence</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Manrope:wght@500;600;700;800&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/shared/js/nexus-tailwind.js"></script>
+  <link rel="stylesheet" href="/shared/css/design-tokens.css" />
+  <link rel="stylesheet" href="/shared/css/nexus.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-effects.css" />
+  <link rel="stylesheet" href="/shared/css/nexus-editorial.css" />
+</head>
+<body data-nx-art="editorial" data-nx-theme="market" class="nx-universe antialiased selection:bg-mint-surface selection:text-on-mint-surface">
+
+<div class="nx-aurora-layer" aria-hidden="true"></div>
+<div class="nx-grain" aria-hidden="true"></div>
+<div class="nx-cursor-light" aria-hidden="true"></div>
+<canvas id="nx-currency-canvas" aria-hidden="true"></canvas>
+<canvas id="nx-particle-canvas" aria-hidden="true"></canvas>
+
+<header class="sticky top-4 z-40 w-full px-4 sm:px-6 xl:px-10">
+  <div class="mx-auto max-w-[1680px]">
+    <nav aria-label="Primary" class="nx-glass rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
+      <a href="/overview_rephone_ai/code.html" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-full bg-deep-ink flex items-center justify-center shadow-md">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#EAD5A6" stroke-width="1.8"></rect>
+            <path d="M9.5 14.5L11.5 12L13 13.5L15.5 9.5" stroke="#80DDD0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="15.5" cy="9.5" r="1.4" fill="#F05D63"></circle>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-sm tracking-tight text-deep-ink">RePhone AI</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-emerald">NEXUS</span>
+        </span>
+      </a>
+      <div class="hidden md:flex items-center gap-1">
+        <a href="/overview_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg bg-deep-ink text-warm-white shadow-sm">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-on-surface-variant hover:text-deep-ink hover:bg-surface-muted transition">Explore</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/docs/index.html" class="nx-play-btn" aria-label="Want to play? Open Documentation and Guides">
+          <span class="nx-play-btn__label"><span class="nx-play-btn__dot" aria-hidden="true"></span><span>Want to play?</span></span>
+          <span class="nx-play-btn__orb" aria-hidden="true">
+            <svg class="nx-play-btn__arrow" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+        <div class="relative">
+          <button id="moreToolsBtn" type="button" onclick="document.getElementById('moreToolsMenu').classList.toggle('hidden')" class="nx-skeuo-btn px-3.5 py-1.5 rounded-full text-label-lg text-deep-ink inline-flex items-center gap-1.5">
+            <span class="hidden sm:inline">More tools</span>
+            <span class="material-symbols-outlined text-base">expand_more</span>
+          </button>
+          <div id="moreToolsMenu" class="hidden absolute right-0 mt-2 w-64 rounded-md nx-glass p-2 z-50">
+            <p class="px-3 py-1 text-label-sm uppercase text-on-surface-variant">NEXUS Modules</p>
+            <a href="/explainable_ai_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Explainable AI</span><span class="text-xs text-emerald font-mono">Additive</span></a>
+            <a href="/depreciation_simulator_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Depreciation</span><span class="text-xs text-burnt-orange font-mono">5-Yr</span></a>
+            <a href="/fair_deal_detector_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Fair Deal Detector</span><span class="text-xs text-ruby font-mono">Verdict</span></a>
+            <a href="/advanced_valuation_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Advanced Studio</span><span class="text-xs text-emerald font-mono">RF 22-Feat</span></a>
+            <a href="/model_retraining_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Model Retraining</span><span class="text-xs text-emerald font-mono">Pipeline</span></a>
+            <a href="/mathematical_playground_rephone_ai/code.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-deep-ink hover:bg-surface-muted"><span>Math Playground</span><span class="text-xs text-burnt-orange font-mono">OLS/GD</span></a>
+            <a href="/docs/index.html" class="flex items-center justify-between px-3 py-2 rounded-sm text-body-sm text-emerald font-semibold hover:bg-surface-muted border-t border-border mt-1 pt-2"><span>Documentation Hub</span><span class="text-xs font-mono">20 Guides</span></a>
+          </div>
+        </div>
+        <button id="mobileMenuBtn" type="button" onclick="document.getElementById('mobileDrawer').classList.toggle('hidden')" aria-label="Open navigation" class="md:hidden w-9 h-9 rounded-full bg-surface-muted text-deep-ink flex items-center justify-center"><span class="material-symbols-outlined text-lg">menu</span></button>
+      </div>
+    </nav>
+    <div id="mobileDrawer" class="hidden md:hidden mt-2 rounded-md nx-glass p-3 space-y-1">
+      <div class="grid grid-cols-2 gap-1.5">
+        <a href="/overview_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Overview</a>
+        <a href="/price_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Simulator</a>
+        <a href="/market_intelligence_rephone_ai/code.html" class="px-3 py-2 rounded-sm bg-deep-ink text-warm-white text-label-lg">Intelligence</a>
+        <a href="/model_laboratory_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Laboratory</a>
+        <a href="/dataset_explorer_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explore</a>
+        <a href="/explainable_ai_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Explainable AI</a>
+        <a href="/depreciation_simulator_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Depreciation</a>
+        <a href="/fair_deal_detector_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Fair Deal</a>
+        <a href="/advanced_valuation_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Advanced</a>
+        <a href="/model_retraining_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Retraining</a>
+        <a href="/mathematical_playground_rephone_ai/code.html" class="px-3 py-2 rounded-sm text-deep-ink hover:bg-surface-muted text-label-lg">Math Playground</a>
+        <a href="/docs/index.html" class="px-3 py-2 rounded-sm bg-mint-surface text-on-mint-surface font-semibold text-label-lg">Guides &amp; Docs →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="nx-stage-shell pt-6 pb-20">
+  <div class="nx-trizone nx-trizone-wide">
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="11" class="nx-gallery-shot -ml-6">
+          <svg viewBox="0 0 190 300" fill="none">
+            <defs>
+              <radialGradient id="mktOrb" cx="0.34" cy="0.28" r="0.9">
+                <stop offset="0%" stop-color="#FFF3DA"/><stop offset="30%" stop-color="#A91F42"/><stop offset="72%" stop-color="#A91F42"/><stop offset="100%" stop-color="#2A0F18"/>
+              </radialGradient>
+            </defs>
+            <circle cx="86" cy="88" r="60" stroke="#F05D63" stroke-width="1.3" stroke-dasharray="5 5"/>
+            <circle cx="86" cy="88" r="40" fill="url(#mktOrb)" opacity="0.9"/>
+            <circle cx="86" cy="88" r="14" fill="#171B24" stroke="#EAD5A6" stroke-width="1.2"/>
+            <circle cx="86" cy="88" r="42" stroke="#25B8B0" stroke-width="1.2"/>
+            <path d="M146 88 H184" stroke="#25B8B0" stroke-width="1.3"/>
+            <circle cx="184" cy="88" r="3.2" fill="#25B8B0"/>
+            <path d="M32 196 H156" stroke="#E2DACB" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M32 220 H156" stroke="#E2DACB" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M32 244 H156" stroke="#E2DACB" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M36 232 L62 214 L88 222 L118 190 L152 172" stroke="#0D8563" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="118" cy="190" r="3.4" fill="#C9A45A"/>
+          </svg>
+        </div>
+
+        <div data-nx-parallax="-7" class="nx-paper rounded-[18px] p-3.5 -ml-2 max-w-[186px]">
+          <p class="nx-gallery-label text-ruby">SQLite Analytics</p>
+          <p id="mktSideCount" class="font-display font-bold text-sm text-deep-ink mt-1">3,000 records</p>
+          <p class="text-[11px] text-on-surface-variant mt-1">Apache-2.0 synthetic educational dataset.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0 space-y-6">
+      <div class="nx-page-head border-b border-border pb-5">
+        <div>
+          <span class="nx-kicker text-burnt-orange">SQLite Dataset Observatory · Apache-2.0 Synthetic Data</span>
+          <h1 id="mktHeading" class="font-display text-display-lg text-deep-ink mt-1.5">Dataset Intelligence</h1>
+          <p class="text-body-md text-on-surface-variant mt-1 max-w-2xl">
+            Empirical distributions, brand comparisons, storage tiers, condition patterns, and OLS/GD regression lines computed live from the active SQLite training dataset.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/docs/market-intelligence.html" class="nx-doc-link">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span>
+            <span>About dataset analytics</span>
+          </a>
+          <button type="button" onclick="resetMarketFilters()" class="nx-btn nx-btn-ghost !py-2 !text-[12px]">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Honest Synthetic Data Provenance Disclosure -->
+      <div class="nx-paper rounded-[4px] p-4 border-l-4 border-l-burnt-orange flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs text-deep-ink leading-relaxed">
+          <strong class="font-display font-bold">Data Provenance Disclosure:</strong>
+          Charts below summarize the <span class="font-mono font-semibold">3,000</span> synthetic educational Indian smartphone records (<span class="font-mono">KumarXAI / Hugging Face, Apache-2.0</span>) stored in <span class="font-mono">rephone.db</span>. They reflect dataset structure rather than live verified retail sales.
+        </div>
+        <a href="/docs/data-and-limitations.html" class="font-mono text-[11px] text-emerald hover:underline shrink-0">Data limitations →</a>
+      </div>
+
+      <!-- Interactive Multi-Dimension Filter Bar -->
+      <section class="nx-glass rounded-[4px] p-4 sm:p-5 space-y-3" aria-label="Dataset filters">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-emerald font-semibold">Live Multi-Dimensional Slice Filters</span>
+          <span id="segNote" class="nx-status nx-status--ok">Loading 3,000 records…</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div>
+            <label for="mktBrandFilter" class="block font-mono text-[10px] uppercase text-on-surface-variant mb-1">Brand</label>
+            <select id="mktBrandFilter" onchange="applyMarketFilters()" class="nx-select !py-2 !text-xs">
+              <option value="all">All Brands</option>
+            </select>
+          </div>
+          <div>
+            <label for="mktStorageFilter" class="block font-mono text-[10px] uppercase text-on-surface-variant mb-1">Storage (GB)</label>
+            <select id="mktStorageFilter" onchange="applyMarketFilters()" class="nx-select !py-2 !text-xs">
+              <option value="all">All Storage</option>
+            </select>
+          </div>
+          <div>
+            <label for="mktAgeFilter" class="block font-mono text-[10px] uppercase text-on-surface-variant mb-1">Age (Years)</label>
+            <select id="mktAgeFilter" onchange="applyMarketFilters()" class="nx-select !py-2 !text-xs">
+              <option value="all">All Ages</option>
+            </select>
+          </div>
+          <div>
+            <label for="mktConditionFilter" class="block font-mono text-[10px] uppercase text-on-surface-variant mb-1">Condition</label>
+            <select id="mktConditionFilter" onchange="applyMarketFilters()" class="nx-select !py-2 !text-xs">
+              <option value="all">All Conditions</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="mktCityFilter" class="block font-mono text-[10px] uppercase text-on-surface-variant mb-1">City</label>
+            <select id="mktCityFilter" onchange="applyMarketFilters()" class="nx-select !py-2 !text-xs">
+              <option value="all">All Cities</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty / Limited Sample State Banner -->
+      <div id="mktStateBanner" class="hidden rounded-[4px] border border-coral/40 bg-peach-surface/75 p-4 flex flex-wrap items-center justify-between gap-3">
+        <p id="mktStateBannerText" class="text-xs font-medium text-deep-ink">No records match the current filter combination.</p>
+        <button type="button" onclick="resetMarketFilters()" class="nx-btn nx-btn-ink !py-1.5 !px-3.5 !text-[11.5px]">Clear all filters</button>
+      </div>
+
+      <!-- Chart 1 + KPI Telemetry: Age vs Resale Scatter + OLS/GD Lines -->
+      <section class="nx-glass-dark rounded-[4px] p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="nx-gallery-label text-champagne">01 · Resale Price vs. Device Age + OLS &amp; GD Lines</span>
+              <span class="font-mono text-[10.5px] text-mint">Sampled slice + active linear models</span>
+            </div>
+            <div id="marketScatter" class="min-h-[290px]"></div>
+          </div>
+
+          <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
+            <div class="nx-stat !bg-white/[0.05] !border-white/10">
+              <span class="nx-stat__label text-mint">Matching Records</span>
+              <span id="mktListings" class="nx-stat__value text-warm-white tabular-nums">—</span>
+            </div>
+            <div class="nx-stat !bg-white/[0.05] !border-white/10">
+              <span class="nx-stat__label text-mint">Mean Resale Price</span>
+              <span id="mktMeanPrice" class="nx-stat__value text-warm-white tabular-nums">—</span>
+            </div>
+            <div class="nx-stat !bg-white/[0.05] !border-white/10">
+              <span class="nx-stat__label text-mint">Median Resale Price</span>
+              <span id="mktMedian" class="nx-stat__value text-warm-white tabular-nums">—</span>
+            </div>
+            <div class="nx-stat !bg-white/[0.05] !border-white/10">
+              <span class="nx-stat__label text-mint">Dispersion (Std Dev σ)</span>
+              <span id="mktStdPrice" class="nx-stat__value text-champagne tabular-nums">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts 2 & 3: Storage Comparison + Brand Comparison -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 nx-glass rounded-[4px] p-5">
+          <span class="nx-gallery-label text-emerald block mb-1">02 · Storage Tier Comparison</span>
+          <div id="storageChart" class="min-h-[250px]"></div>
+        </div>
+        <div class="lg:col-span-7 nx-paper rounded-[4px] p-5">
+          <span class="nx-gallery-label text-burnt-orange block mb-1">03 · Brand Resale Price Comparison</span>
+          <div id="mktBrandChart" class="min-h-[250px]"></div>
+        </div>
+      </section>
+
+      <!-- Charts 4 & 5: Physical Condition Analysis + Battery Health Relationship -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 nx-paper rounded-[4px] p-5">
+          <span class="nx-gallery-label text-ruby block mb-1">04 · Physical Condition Analysis</span>
+          <div id="mktConditionChart" class="min-h-[240px]"></div>
+        </div>
+        <div class="lg:col-span-6 nx-glass rounded-[4px] p-5">
+          <span class="nx-gallery-label text-emerald block mb-1">05 · Battery Health Relationship</span>
+          <div id="mktBatteryChart" class="min-h-[240px]"></div>
+        </div>
+      </section>
+
+      <!-- Charts 6 & 7: Overall Price Distribution + Average Price by Age Group -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 nx-glass rounded-[4px] p-5">
+          <span class="nx-gallery-label text-turquoise block mb-1">06 · Overall Price Distribution (INR Histogram)</span>
+          <div id="mktDistChart" class="min-h-[240px]"></div>
+        </div>
+        <div class="lg:col-span-6 nx-paper rounded-[4px] p-5">
+          <span class="nx-gallery-label text-burnt-orange block mb-1">07 · Average &amp; Median Price by Age Cohort</span>
+          <div id="mktAgeGroupChart" class="min-h-[240px]"></div>
+        </div>
+      </section>
+
+      <!-- Chart 8 + Deterministic Pandas Insights -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 nx-glass rounded-[4px] p-5">
+          <span class="nx-gallery-label text-emerald block mb-1">08 · Dataset Composition (% Share by Brand)</span>
+          <div id="mktCompositionChart" class="min-h-[240px]"></div>
+        </div>
+        <div class="lg:col-span-5 nx-glass-dark rounded-[4px] p-5 sm:p-6 text-warm-white flex flex-col justify-between">
+          <div>
+            <span class="nx-gallery-label text-champagne">Computed Pandas Findings</span>
+            <h2 class="font-display font-bold text-base text-warm-white mt-1">Deterministic Slice Takeaways</h2>
+            <ul id="mktInsightsList" class="mt-3 space-y-2.5 text-xs text-on-ink-muted leading-relaxed">
+              <li>Loading dataset statistics from FastAPI…</li>
+            </ul>
+          </div>
+          <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono">
+            <span id="mktBaselineR2Note" class="text-mint">2-Feature OLS R²: —</span>
+            <a href="/dataset_explorer_rephone_ai/code.html" class="text-champagne hover:underline">Inspect raw rows →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="nx-side-gallery hidden xl:block" aria-hidden="true">
+      <div class="nx-side-sticky">
+        <div data-nx-parallax="-11" class="nx-gallery-shot -mr-5">
+          <svg viewBox="0 0 190 280" fill="none">
+            <defs>
+              <linearGradient id="mktSlab" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#EAD5A6"/><stop offset="55%" stop-color="#D9DDE4"/><stop offset="100%" stop-color="#8E97A4"/>
+              </linearGradient>
+            </defs>
+            <rect x="22" y="34" width="128" height="150" rx="22" fill="#10141C" stroke="url(#mktSlab)" stroke-width="1.6" transform="rotate(4 86 109)"/>
+            <path d="M44 150 L74 120 L102 132 L134 86" stroke="#80DDD0" stroke-width="2.4" stroke-linecap="round" transform="rotate(4 86 109)"/>
+            <circle cx="134" cy="86" r="4" fill="#F05D63" transform="rotate(4 86 109)"/>
+            <path d="M154 120 H184" stroke="#C9A45A" stroke-width="1.3"/>
+            <circle cx="184" cy="120" r="3" fill="#C9A45A"/>
+          </svg>
+        </div>
+        <div data-nx-parallax="7" class="nx-holo rounded-[18px] p-3.5 text-warm-white">
+          <p class="nx-gallery-label text-champagne">Live dispersion</p>
+          <p id="mktSideStd" class="font-mono text-[11px] mt-1">σ loading…</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="/shared/js/nav.js"></script>
+<script src="/shared/js/api.js"></script>
+<script src="/shared/js/nexus-charts.js"></script>
+<script src="/shared/js/nexus-backend.js"></script>
+<script src="/shared/js/currency-rain.js"></script>
+<script src="/shared/js/particle-engine.js"></script>
+<script src="/shared/js/pointer-effects.js"></script>
+<script src="/shared/js/device-environment.js"></script>
+
+</body>
+</html>
