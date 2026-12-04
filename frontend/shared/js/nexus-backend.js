@@ -272,7 +272,7 @@
   // 2. PRICE SIMULATOR
   // =========================================================================
   function initPriceSimulator() {
-    var state = { selectedBrand: '', catalogPhones: [], modelVariants: [], selectedRegional: '', selectedPhone: null, customMode: false, lastBasic: null, lastAdvanced: null, modelVersion: 'v1.0.0' };
+    var state = { selectedBrand: '', catalogPhones: [], modelVariants: [], selectedRegional: '', selectedPhone: null, customMode: false, lastBasic: null, lastAdvanced: null, modelVersion: 'v1.0.0', specReqSeq: 0, recalcSeq: 0 };
 
     function renderChipsetPanel(spec) {
       var pill = $('chipsetStatusPill');
@@ -438,14 +438,23 @@
       state.selectedPhone = filtered[0] || null;
       syncStorageOptionsForVariants(filtered);
       if (state.selectedPhone) {
-        api.get('/api/phones/' + state.selectedPhone.id + '/specifications').then(function (spec) {
+        var reqId = ++state.specReqSeq;
+        var targetId = state.selectedPhone.id;
+        renderSelectedPreview();
+        api.get('/api/phones/' + targetId + '/specifications').then(function (spec) {
+          if (reqId !== state.specReqSeq) return;
           state.selectedPhone = Object.assign({}, state.selectedPhone, spec);
           renderSelectedPreview();
-        }).catch(function () { renderSelectedPreview(); });
+          global.recalc(true);
+        }).catch(function () {
+          if (reqId !== state.specReqSeq) return;
+          renderSelectedPreview();
+          global.recalc(true);
+        });
       } else {
         renderSelectedPreview();
+        global.recalc();
       }
-      global.recalc();
     }
 
     async function populateVariantSelect(modelName) {
@@ -546,7 +555,10 @@
       dot.setAttribute('cy', yOf(currentPrice).toFixed(1));
     }
 
-    global.renderCustomPreviewOnly = function () { renderSelectedPreview(); };
+    global.renderCustomPreviewOnly = function () {
+      renderSelectedPreview();
+      if (state.customMode) global.recalc();
+    };
     global.handlePhoneSearch = function () {
       var q = val('phoneSearchInput', '');
       debounce('phone_search', function () { loadBrandPhones(q.trim() ? '' : state.selectedBrand, q.trim()); }, 220);
@@ -578,13 +590,17 @@
     global.handleVariantChange = async function () {
       var id = parseInt(val('variantSelect', '0'), 10);
       if (!id) return;
+      var reqId = ++state.specReqSeq;
       try {
         var base = state.modelVariants.find(function (v) { return v.id === id; }) || {};
         var spec = await api.get('/api/phones/' + id + '/specifications');
+        if (reqId !== state.specReqSeq) return;
         state.selectedPhone = Object.assign({}, base, spec);
         renderSelectedPreview();
-        global.recalc();
-      } catch (err) { showError(err); }
+        global.recalc(true);
+      } catch (err) {
+        if (reqId === state.specReqSeq) showError(err);
+      }
     };
     global.toggleCustomPhoneMode = function () {
       state.customMode = !state.customMode;
@@ -611,8 +627,10 @@
       setText('phoneStorage', storage + ' GB');
 
       var run = async function () {
+        var seq = ++state.recalcSeq;
         try {
           var basic = await api.post('/api/predict/basic', { age_years: age, storage_gb: storage });
+          if (seq !== state.recalcSeq) return;
           state.lastBasic = basic;
           var ols = basic.ols, gd = basic.gradient_descent, agr = basic.comparison.agreement, vr = basic.validation_error_range;
           setText('olsPriceOut', ols.formatted_inr);
@@ -629,31 +647,58 @@
           setText('sideAgreementBadge', agr.high_disagreement ? 'Disagreement ⚠' : 'Converged ✓');
 
           var dep = await api.post('/api/depreciation', { age_years: 0, storage_gb: storage, additional_years: 5 });
+          if (seq !== state.recalcSeq) return;
           updateSideCurve(dep, age, ols.predicted_price_inr);
 
           var p = state.selectedPhone;
           var customProc = val('customChipset', '').trim() || null;
-          var adv = await api.post('/api/predict/advanced', {
-            brand: state.customMode ? (val('customBrand', '') || null) : (p ? p.brand : null),
-            model: state.customMode ? (val('customModel', '') || null) : (p ? p.model : null),
+          var parsedCustomRam = parseFloat(val('customRam', ''));
+          var advPayload = {
+            brand: state.customMode ? (val('customBrand', '').trim() || null) : (p ? p.brand : null),
+            model: state.customMode ? (val('customModel', '').trim() || null) : (p ? p.model : null),
             launch_price_inr: !state.customMode && p ? p.launch_price_inr : null,
             launch_year: !state.customMode && p ? p.launch_year : null,
-            ram_gb: state.customMode ? parseFloat(val('customRam', '8')) : (p ? p.ram_gb : null),
+            ram_gb: state.customMode ? (Number.isFinite(parsedCustomRam) && parsedCustomRam > 0 ? parsedCustomRam : null) : (p ? p.ram_gb : null),
             processor: state.customMode ? customProc : (p ? (p.chipset_name || p.processor) : null),
             display_hz: !state.customMode && p ? p.display_hz : null,
             camera_mp: !state.customMode && p ? p.camera_mp : null,
             age_years: age, storage_gb: storage, battery_health_pct: battery, condition: condition,
-          });
+          };
+          var adv = await api.post('/api/predict/advanced', advPayload);
+          if (seq !== state.recalcSeq) return;
           state.lastAdvanced = adv;
+
+          var deviceTitle = state.customMode
+            ? (((advPayload.brand || 'Custom Brand') + ' ' + (advPayload.model || 'Phone')).trim() + ' · ' + storage + ' GB (Custom)')
+            : (p ? (p.brand + ' ' + p.model + ' · ' + storage + ' GB' + (p.ram_gb ? (' / ' + p.ram_gb + ' GB RAM') : '')) : ('Selected Device · ' + storage + ' GB'));
+          setText('advDeviceTitleOut', deviceTitle);
           setText('advRefPriceOut', adv.formatted_inr);
+          if (adv.validation_error_range) {
+            setText('advRangeOut', '80% held-out error band: ' + adv.validation_error_range.lower_formatted + ' – ' + adv.validation_error_range.upper_formatted);
+          }
+          var deltaVsBase = adv.predicted_price_inr - ols.predicted_price_inr;
+          setText('advVsBaselineOut', signedINR(deltaVsBase) + ' vs generic 2-feat baseline (' + ols.formatted_inr + ')');
+
+          var specParts = [];
+          if (advPayload.launch_price_inr) specParts.push('Launch ' + fmtINR(advPayload.launch_price_inr));
+          if (advPayload.processor) specParts.push(advPayload.processor);
+          if (advPayload.ram_gb) specParts.push(advPayload.ram_gb + ' GB RAM');
+          if (advPayload.display_hz) specParts.push(advPayload.display_hz + ' Hz');
+          if (advPayload.camera_mp) specParts.push(advPayload.camera_mp + ' MP');
+          specParts.push(condition);
+          specParts.push(battery + '% battery');
+          setText('advSpecsSentOut', 'Active RF inputs: ' + specParts.join(' · '));
+
           setText('advDataSupportOut', state.customMode
             ? ('Custom device · ' + adv.defaulted_optional_fields.length + ' training defaults used')
-            : ('Catalogue support: ' + ((p && (p.sample_count || p.dataset_sample_count)) ? ((p.sample_count || p.dataset_sample_count) + ' rows · ') : '') + (p ? p.completeness_pct + '% spec' : 'verified')));
+            : ('Catalogue support: ' + ((p && (p.sample_count || p.dataset_sample_count)) ? ((p.sample_count || p.dataset_sample_count) + ' rows · ') : '') + (p ? p.completeness_pct + '% spec' : 'verified') + ' · ' + adv.defaulted_optional_fields.length + ' optional defaults'));
           showStatus(basic.warnings.length ? 'empty' : 'ok',
-            'Live valuation · SciPy OLS ' + ols.formatted_inr + ' vs NumPy GD ' + gd.formatted_inr +
+            'Selected phone (22-feat RF): ' + adv.formatted_inr + ' · Generic 2-feat baseline (Age+Storage only): OLS ' + ols.formatted_inr + ' vs GD ' + gd.formatted_inr +
             ' (Δ ' + fmtINR(agr.absolute_difference_inr, true) + ') · Synthetic Apache-2.0 dataset' +
             (basic.warnings.length ? ' · ⚠ ' + basic.warnings.join(' ') : ''));
-        } catch (err) { showError(err, function () { global.recalc(true); }); }
+        } catch (err) {
+          if (seq === state.recalcSeq) showError(err, function () { global.recalc(true); });
+        }
       };
       if (immediate) run(); else debounce('sim_recalc', run, 160);
     };

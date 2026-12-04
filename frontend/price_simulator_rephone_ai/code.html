@@ -263,50 +263,69 @@
           </div>
         </div>
 
-        <!-- ZONE C: UNIFIED DUAL-SOLVER RESULT BAND (OLS + GD Connected Side by Side) -->
-        <div class="nx-band-ink grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/15">
-          <!-- SCIPY OLS -->
-          <div class="p-6 sm:p-7 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-coral">SciPy OLS · Analytical SVD</span>
-              <span class="font-mono text-[11px] text-champagne">scipy.linalg.lstsq</span>
+        <!-- ZONE C: PRIMARY SELECTED-PHONE ESTIMATE (22-FEATURE RANDOM FOREST) -->
+        <div class="bg-[#F3EDE2] p-6 sm:p-8 border-b border-border space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-sapphire">Selected-Phone Estimate · 22-Feature Random Forest</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sapphire/25 font-mono text-[10px] font-semibold text-sapphire">Device-Specific</span>
+              </div>
+              <p id="advDeviceTitleOut" class="font-display font-bold text-lg text-deep-ink truncate">Loading selected phone…</p>
+              <p id="advSpecsSentOut" class="font-mono text-[11px] text-on-surface-variant leading-relaxed">Active RF inputs: waiting for device specifications…</p>
             </div>
-            <p id="olsPriceOut" data-nx-particle-anchor class="font-display font-extrabold text-4xl text-warm-white tabular-nums">—</p>
-            <p id="olsEqOut" class="font-mono text-[11px] text-champagne border-y border-white/10 py-2">Loading formula…</p>
-            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono pt-1">
-              <div><span class="text-on-ink-muted block">Intercept</span><span id="b0Val" class="text-warm-white">—</span></div>
-              <div><span class="text-on-ink-muted block">Age Δ</span><span id="ageImpact" class="text-coral">—</span></div>
-              <div><span class="text-on-ink-muted block">Storage Δ</span><span id="storageImpact" class="text-champagne">—</span></div>
+            <div class="text-left sm:text-right space-y-1 shrink-0">
+              <p id="advRefPriceOut" data-nx-particle-anchor class="font-display font-extrabold text-4xl sm:text-5xl text-sapphire tabular-nums leading-none">—</p>
+              <p id="advRangeOut" class="font-mono text-[11px] text-deep-ink font-semibold">80% held-out error band: —</p>
+              <p id="advVsBaselineOut" class="font-mono text-[11px] text-emerald font-semibold">—</p>
             </div>
           </div>
-
-          <!-- NUMPY GRADIENT DESCENT -->
-          <div class="p-6 sm:p-7 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-aqua">NumPy Gradient Descent</span>
-              <span class="font-mono text-[11px] text-aqua">Iterative Solver</span>
-            </div>
-            <p id="gdPriceOut" class="font-display font-extrabold text-4xl text-warm-white tabular-nums">—</p>
-            <p id="gdEqOut" class="font-mono text-[11px] text-aqua border-y border-white/10 py-2">Loading formula…</p>
-            <div class="grid grid-cols-3 gap-2 text-[11px] font-mono pt-1">
-              <div><span class="text-on-ink-muted block">OLS vs GD Δ</span><span id="modelDiffAbs" class="text-aqua">—</span></div>
-              <div><span class="text-on-ink-muted block">Diff %</span><span id="modelDiffPct" class="text-aqua">—</span></div>
-              <div><span class="text-on-ink-muted block">Mean Est.</span><span id="meanPriceOut" class="text-champagne">—</span></div>
-            </div>
+          <div class="pt-3 border-t border-border/80 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-on-surface-variant">
+            <span id="advDataSupportOut">Loading support…</span>
+            <span>Held-out R² ≈ 0.972 on synthetic Apache-2.0 data — does not establish real-world market accuracy.</span>
           </div>
         </div>
 
-        <!-- ZONE D: INTEGRATED RANDOMFOREST CROSS-CHECK & VALIDATION RANGE STRIP -->
-        <div class="bg-[#F3EDE2] p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4 text-xs">
-          <div class="space-y-1 max-w-xl">
-            <p class="font-mono uppercase text-[11px] text-sapphire font-semibold">Empirical Error Band &amp; 22-Feature RandomForest Reference</p>
-            <p id="rangeText" class="font-mono text-deep-ink font-semibold">Loading range…</p>
-            <p id="engineNote" class="text-[11.5px] text-on-surface-variant leading-relaxed">Baseline OLS &amp; GD use only age and storage. Device-Aware RandomForest incorporates brand, model, chipset, RAM, launch price, condition, and battery health.</p>
+        <!-- ZONE D: GENERIC 2-FEATURE MATHEMATICAL BASELINE (OLS + GD — AGE & STORAGE ONLY) -->
+        <div class="nx-band-ink">
+          <div class="px-6 sm:px-7 py-3.5 border-b border-white/15 flex flex-wrap items-center justify-between gap-2 bg-white/[0.03]">
+            <span class="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em] text-champagne">Generic 2-Feature Mathematical Baseline · Age &amp; Storage Only</span>
+            <span class="font-mono text-[10.5px] text-on-ink-muted">Brand-agnostic: both solvers fit the same 2-input linear equation, so prices stay identical across brands/models.</span>
           </div>
-          <div class="text-left sm:text-right space-y-0.5 shrink-0">
-            <span class="block font-mono text-[10px] uppercase text-sapphire font-semibold">Device-Aware Mode (22-Feat RF)</span>
-            <span id="advRefPriceOut" class="font-display font-extrabold text-2xl text-sapphire tabular-nums block">—</span>
-            <span id="advDataSupportOut" class="block font-mono text-[10.5px] text-on-surface-variant">Loading support…</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/15">
+            <!-- SCIPY OLS -->
+            <div class="p-6 sm:p-7 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-coral">SciPy OLS · Analytical SVD</span>
+                <span class="font-mono text-[11px] text-champagne">scipy.linalg.lstsq</span>
+              </div>
+              <p id="olsPriceOut" class="font-display font-extrabold text-3xl text-warm-white tabular-nums">—</p>
+              <p id="olsEqOut" class="font-mono text-[11px] text-champagne border-y border-white/10 py-2">Loading formula…</p>
+              <div class="grid grid-cols-3 gap-2 text-[11px] font-mono pt-1">
+                <div><span class="text-on-ink-muted block">Intercept</span><span id="b0Val" class="text-warm-white">—</span></div>
+                <div><span class="text-on-ink-muted block">Age Δ</span><span id="ageImpact" class="text-coral">—</span></div>
+                <div><span class="text-on-ink-muted block">Storage Δ</span><span id="storageImpact" class="text-champagne">—</span></div>
+              </div>
+            </div>
+
+            <!-- NUMPY GRADIENT DESCENT -->
+            <div class="p-6 sm:p-7 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-aqua">NumPy Gradient Descent</span>
+                <span class="font-mono text-[11px] text-aqua">Iterative Solver</span>
+              </div>
+              <p id="gdPriceOut" class="font-display font-extrabold text-3xl text-warm-white tabular-nums">—</p>
+              <p id="gdEqOut" class="font-mono text-[11px] text-aqua border-y border-white/10 py-2">Loading formula…</p>
+              <div class="grid grid-cols-3 gap-2 text-[11px] font-mono pt-1">
+                <div><span class="text-on-ink-muted block">OLS vs GD Δ</span><span id="modelDiffAbs" class="text-aqua">—</span></div>
+                <div><span class="text-on-ink-muted block">Diff %</span><span id="modelDiffPct" class="text-aqua">—</span></div>
+                <div><span class="text-on-ink-muted block">Mean Est.</span><span id="meanPriceOut" class="text-champagne">—</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 sm:px-7 py-3.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+            <p id="rangeText" class="font-mono text-champagne font-semibold">Loading range…</p>
+            <p id="engineNote" class="text-on-ink-muted">Baseline OLS &amp; GD use only age and storage. Use the 22-Feature Random Forest above for device-specific valuation.</p>
           </div>
         </div>
       </div>

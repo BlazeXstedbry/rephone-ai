@@ -229,3 +229,45 @@ def test_external_providers_degrade_gracefully_without_credentials(monkeypatch) 
     assert ebay_status["configured"] is False
     assert ebay_status["status"] == ProviderStatus.MISSING_CREDENTIALS
     assert ebay_status["price_label"] == "Current asking prices"
+
+
+def test_selected_phone_specs_differentiate_rf_while_baseline_stays_age_storage_only() -> None:
+    with TestClient(app) as client:
+        apple_list = client.get("/api/phones/search", params={"brand": "Apple", "page": 1, "page_size": 5}).json()["phones"]
+        xiaomi_list = client.get("/api/phones/search", params={"brand": "Xiaomi", "page": 1, "page_size": 5}).json()["phones"]
+        assert apple_list and xiaomi_list
+
+        apple_spec = client.get(f"/api/phones/{apple_list[0]['id']}/specifications").json()
+        xiaomi_spec = client.get(f"/api/phones/{xiaomi_list[0]['id']}/specifications").json()
+
+        # Generic 2-feature baseline uses age + storage only (OLS & GD agree within < ₹1)
+        basic = client.post("/api/predict/basic", json={"age_years": 2.0, "storage_gb": 128}).json()
+        assert basic["comparison"]["agreement"]["absolute_difference_inr"] < 1.0
+
+        # Passing each selected phone's full catalog specs into 22-feature Random Forest produces distinct prices
+        def _adv_for(spec: dict) -> dict:
+            res = client.post(
+                "/api/predict/advanced",
+                json={
+                    "brand": spec.get("brand"),
+                    "model": spec.get("model"),
+                    "launch_price_inr": spec.get("launch_price_inr"),
+                    "launch_year": spec.get("launch_year"),
+                    "ram_gb": spec.get("ram_gb"),
+                    "processor": spec.get("chipset_name") or spec.get("processor"),
+                    "display_hz": spec.get("display_hz"),
+                    "camera_mp": spec.get("camera_mp"),
+                    "age_years": 2.0,
+                    "storage_gb": 128,
+                    "battery_health_pct": 85,
+                    "condition": "Good",
+                },
+            )
+            assert res.status_code == 200
+            return res.json()
+
+        apple_rf = _adv_for(apple_spec)
+        xiaomi_rf = _adv_for(xiaomi_spec)
+        assert apple_rf["predicted_price_inr"] != xiaomi_rf["predicted_price_inr"]
+        assert abs(apple_rf["predicted_price_inr"] - xiaomi_rf["predicted_price_inr"]) > 1000.0
+
